@@ -1,0 +1,96 @@
+@font-face {
+  font-family: "Basira Naskh";
+  src: url("/fonts/basira-arabic-regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Basira Naskh";
+  src: url("/fonts/basira-arabic-bold.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --sp-font-arabic:
+    "Basira Naskh", "Geeza Pro", "Segoe UI", Tahoma, Arial, sans-serif;
+  --sp-font-brand:
+    "Basira Naskh", "Geeza Pro", Tahoma, sans-serif;
+  font-family: var(--sp-font-arabic);
+  --sp-primary: #397f98;
+  --sp-primary-deep: #2f738c;
+  --sp-primary-soft: #e9f5f8;
+  --sp-primary-pale: #f2f9fb;
+  --sp-sand: #f6efe6;
+  --sp-sand-soft: #fbf7f1;
+  --sp-sand-border: #e9dfd1;
+  --sp-surface: #fffdfa;
+  --sp-text: #29424d;
+  --sp-muted: #697983;
+  --sp-shadow: rgba(56, 82, 89, 0.09);
+  color: var(--sp-text);
+  background: var(--sp-sand);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--sp-sand);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--sp-sand);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+input,
+textarea {
+  box-sizing: border-box;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(57, 127, 152, 0.25);
+  outline-offset: 2px;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+  }
+}

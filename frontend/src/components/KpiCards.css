@@ -1,0 +1,219 @@
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+    margin-bottom: 24px;
+  }
+  
+  .kpi-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 168px;
+    padding: 20px;
+    border: 1px solid var(--sp-sand-border);
+    border-radius: 22px;
+    background: var(--sp-surface);
+    box-shadow: 0 12px 32px rgba(56, 82, 89, 0.06);
+    text-align: right;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  
+  .kpi-card:hover {
+    border-color: #bddce4;
+    box-shadow: 0 18px 42px rgba(56, 82, 89, 0.11);
+  }
+  
+  .kpi-card-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .kpi-icon {
+    display: grid;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--sp-primary-soft);
+    color: var(--sp-primary);
+  }
+  
+  .kpi-label {
+    color: var(--sp-muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .kpi-card-content {
+    position: relative;
+    z-index: 2;
+    margin-top: 25px;
+  }
+  
+  .kpi-number-wrapper {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  
+  .kpi-number {
+    color: var(--sp-text);
+    font-size: 31px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.8px;
+  }
+  
+  .kpi-unit {
+    padding-bottom: 3px;
+    color: var(--sp-muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  .kpi-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 13px;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: 800;
+  }
+  
+  .kpi-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 4px currentColor;
+    opacity: 0.9;
+  }
+  
+  .status-high {
+    color: #c43228;
+    background: #fff0ef;
+  }
+  
+  .status-medium {
+    color: #d97706;
+    background: #fff7e8;
+  }
+  
+  .status-low {
+    color: #168b5b;
+    background: #ecfdf5;
+  }
+  
+  .status-default {
+    color: #6b6375;
+    background: #f4f2f7;
+  }
+  
+  .kpi-card-decoration {
+    position: absolute;
+    left: -26px;
+    bottom: -42px;
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: rgba(57, 127, 152, 0.055);
+  }
+  
+  .kpi-card-sales .kpi-icon {
+    background: #edf9f3;
+    color: #168b5b;
+  }
+  
+  .kpi-card-average .kpi-icon {
+    background: #fff5e8;
+    color: #d97706;
+  }
+  
+  .kpi-card-orders .kpi-icon {
+    background: var(--sp-primary-soft);
+    color: var(--sp-primary);
+  }
+  
+  .kpi-card-inventory .kpi-icon {
+    background: var(--sp-primary-pale);
+    color: #4b8796;
+  }
+  
+  @media (max-width: 900px) {
+    .kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 520px) {
+    .kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin-top: 20px;
+    }
+  
+    .kpi-card {
+      min-height: 140px;
+      padding: 14px 12px;
+      border-radius: 18px;
+    }
+
+    .kpi-card-top {
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+    }
+
+    .kpi-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .kpi-label {
+      min-width: 0;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .kpi-card-content {
+      margin-top: 20px;
+    }
+  
+    .kpi-number {
+      font-size: 24px;
+    }
+
+    .kpi-unit {
+      font-size: 11px;
+    }
+
+    .kpi-status {
+      gap: 7px;
+      padding: 8px 9px;
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .kpi-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .kpi-card {
+      min-height: 132px;
+      padding: 16px;
+    }
+  }

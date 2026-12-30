@@ -1,0 +1,37 @@
+{
+  "orders": [
+    {"id": 4101, "customer": "أمل", "total": 420, "status": "Completed", "city": "الرياض", "date": "2026-08-01"},
+    {"id": 4102, "customer": "نورة", "total": 650, "status": "Completed", "city": "جدة", "date": "2026-08-02"},
+    {"id": 4103, "customer": "سارة", "total": 280, "status": "Pending", "city": "الدمام", "date": "2026-08-03"},
+    {"id": 4104, "customer": "ريم", "total": 690, "status": "Delayed", "city": "الرياض", "date": "2026-08-04"},
+    {"id": 4105, "customer": "خالد", "total": 340, "status": "Completed", "city": "مكة", "date": "2026-08-05"},
+    {"id": 4106, "customer": "ليان", "total": 720, "status": "Shipped", "city": "جدة", "date": "2026-08-06"},
+    {"id": 4107, "customer": "أمل", "total": 510, "status": "Completed", "city": "الرياض", "date": "2026-08-07"},
+    {"id": 4108, "customer": "مها", "total": 460, "status": "Pending", "city": "الدمام", "date": "2026-08-08"},
+    {"id": 4109, "customer": "فيصل", "total": 680, "status": "Delayed", "city": "الرياض", "date": "2026-08-09"},
+    {"id": 4110, "customer": "نورة", "total": 370, "status": "Completed", "city": "أبها", "date": "2026-08-10"},
+    {"id": 4111, "customer": "هيا", "total": 615, "status": "Delivered", "city": "جدة", "date": "2026-08-11"},
+    {"id": 4112, "customer": "دانة", "total": 295, "status": "Cancelled", "city": "الرياض", "date": "2026-08-12"},
+    {"id": 4113, "customer": "رنا", "total": 840, "status": "Completed", "city": "الرياض", "date": "2026-08-13"},
+    {"id": 4114, "customer": "محمد", "total": 525, "status": "Delayed", "city": "الخبر", "date": "2026-08-14"},
+    {"id": 4115, "customer": "سارة", "total": 410, "status": "Completed", "city": "المدينة", "date": "2026-08-15"},
+    {"id": 4116, "customer": "عبدالله", "total": 760, "status": "Processing", "city": "جدة", "date": "2026-08-16"},
+    {"id": 4117, "customer": "ليان", "total": 335, "status": "Returned", "city": "الرياض", "date": "2026-08-17"},
+    {"id": 4118, "customer": "أمل", "total": 690, "status": "Completed", "city": "الدمام", "date": "2026-08-18"},
+    {"id": 4119, "customer": "مها", "total": 480, "status": "Delayed", "city": "الرياض", "date": "2026-08-19"},
+    {"id": 4120, "customer": "خالد", "total": 555, "status": "Completed", "city": "مكة", "date": "2026-08-20"},
+    {"id": 4121, "customer": "نورة", "total": 320, "status": "Pending", "city": "جدة", "date": "2026-08-21"},
+    {"id": 4122, "customer": "هيا", "total": 775, "status": "Completed", "city": "الرياض", "date": "2026-08-22"},
+    {"id": 4123, "customer": "فيصل", "total": 450, "status": "Delayed", "city": "الخبر", "date": "2026-08-23"},
+    {"id": 4124, "customer": "ريم", "total": 630, "status": "Completed", "city": "الرياض", "date": "2026-08-24"}
+  ],
+  "products": [
+    {"id": 101, "name": "قهوة مختصة", "stock": 8, "sold": 130},
+    {"id": 102, "name": "كوب حراري", "stock": 3, "sold": 94},
+    {"id": 103, "name": "مطحنة القهوة", "stock": 0, "sold": 38},
+    {"id": 104, "name": "إبريق التقطير", "stock": 6, "sold": 72},
+    {"id": 105, "name": "فلاتر الترشيح", "stock": 42, "sold": 168},
+    {"id": 106, "name": "حقيبة القهوة", "stock": 24, "sold": 51},
+    {"id": 107, "name": "ميزان التحضير", "stock": 15, "sold": 66}
+  ]
+}

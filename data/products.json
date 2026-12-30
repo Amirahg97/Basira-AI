@@ -1,0 +1,20 @@
+[
+    {
+      "id": 1,
+      "name": "Coffee Mug",
+      "stock": 8,
+      "sold": 52
+    },
+    {
+      "id": 2,
+      "name": "Wireless Mouse",
+      "stock": 120,
+      "sold": 15
+    },
+    {
+      "id": 3,
+      "name": "Notebook",
+      "stock": 2,
+      "sold": 80
+    }
+  ]

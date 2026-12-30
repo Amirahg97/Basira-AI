@@ -1,2 +1,252 @@
-# Basira-AI
-Arabic merchant analytics portfolio demo | Excel insights, interactive dashboard and Arabic PDF reports | Python, FastAPI, React
+# بصيرة | Basira
+
+> **متجرك، برؤية أوضح.**
+
+[![Project checks](https://github.com/Amirahg97/Basira-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Amirahg97/Basira-AI/actions/workflows/ci.yml)
+
+## English overview
+
+**Basira (StorePilot AI)** is an Arabic-language business analytics assistant
+for merchants. It translates operational data into a responsive dashboard,
+natural-language insights, actionable recommendations, and exportable Arabic PDF reports.
+
+- **Problem:** Merchants need meaningful insights from orders, sales and
+  inventory data without building their own reporting tools.
+- **Approach:** FastAPI routes questions to specialized analysis components.
+  Deterministic calculations provide the business facts; optional local
+  Codex CLI enhancement can improve wording in development mode.
+- **Stack:** Python · FastAPI · Pandas · OpenPyXL · React · Vite · Docker.
+- **Portfolio demo:** Explore a bundled example store with 24 orders,
+  SAR 12,800 in sales, and five delayed orders. No account or upload is required.
+
+This public portfolio snapshot contains only the project’s reviewed current files and bundled synthetic demo data.
+The original development repository and its history are intentionally not included.
+
+This is a portfolio prototype, not production-ready authentication or
+an autonomous LLM-based decision system. The public Docker demo disables
+workbook uploads and local LLM enhancement; see [security and privacy](SECURITY.md).
+
+---
+
+**بصيرة** مساعد عربي للتاجر يحوّل بيانات المتجر إلى مؤشرات واضحة، تحليل عملي، توصيات قابلة للتنفيذ، وتقارير PDF جاهزة للمشاركة. في التشغيل المحلي يمكن رفع ملف Excel وطرح سؤال بالعربية، بينما تتيح نسخة العرض العامة استكشاف المتجر التجريبي دون رفع الملفات أو تسجيل الدخول.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Amirahg97/Basira-AI)
+
+## Product preview | معاينة بصيرة
+
+Screenshots of the running public-demo interface using the bundled example data.
+
+![Basira Arabic welcome page](docs/screenshots/demo-entry.webp)
+
+![Basira Arabic analytics dashboard](docs/screenshots/demo-dashboard.webp)
+
+## ماذا يقدم بصيرة؟
+
+- تحليل الطلبات المكتملة، المعلقة، المتأخرة، الملغاة والمسترجعة.
+- حساب إجمالي المبيعات، متوسط قيمة الطلب، ومؤشرات أداء المتجر.
+- تقييم المخزون وإظهار المنتجات منخفضة المخزون أو النافدة.
+- تحليل العملاء والمدن والفرص والمخاطر والأولويات الإدارية.
+- لوحة مؤشرات ورسوم بيانية تستند إلى الملف المرفوع، دون أرقام تجريبية ثابتة.
+- إجابات عربية تتعامل مع الأسئلة الطبيعية والأرقام العربية.
+- تنزيل تقرير PDF عربي يحمل هوية بصيرة ويضم المؤشرات والنتائج والتوصيات.
+- تجربة متجر عربي جاهز فورًا من شاشة الدخول، بدون تسجيل أو رفع ملف Excel.
+- تجربة متجاوبة مع الجوال والكمبيوتر، مع خط النسخ وهوية عربية كاملة.
+- تحسين اختياري للصياغة عبر Codex CLI المحلي؛ يستمر التحليل حتى عند عدم توفره.
+
+## كيف يعمل؟
+
+```mermaid
+flowchart LR
+    Merchant[التاجر] --> Upload[رفع ملف Excel وطرح سؤال]
+    Upload --> API[FastAPI]
+    API --> Router[توجيه السؤال]
+    Router --> Agents[وكلاء الطلبات والمبيعات والمخزون]
+    Agents --> Insights[المؤشرات والمخاطر والفرص]
+    Insights --> Dashboard[لوحة عربية وتوصيات]
+    Dashboard --> PDF[تقرير PDF]
+```
+
+الحقائق والأرقام تصدر من المعالجة الحتمية ووكلاء التحليل. في وضع العرض العام لا يتم تشغيل Codex أو استقبال ملفات Excel. في التشغيل المحلي الاختياري قد يمرر Codex السؤال والنتائج المنظمة لمزود الخدمة المحدد؛ راجعي [سياسة الأمان والخصوصية](SECURITY.md) قبل استخدام أي بيانات حساسة.
+
+## تجربة عرض سريعة
+
+للدخول مباشرة بدون ملفات، اختاري **جرب بصيرة** من شاشة الدخول. تظهر لوحة متجر جاهزة تضم 24 طلبًا، مبيعات بقيمة 12,800 ريال، 5 طلبات متأخرة، ومنتجات تتطلب متابعة المخزون. يمكن طرح الأسئلة وتحميل التقرير PDF باستخدام البيانات نفسها.
+
+ولتجربة رفع ملف (في التشغيل المحلي فقط)، أنشئي ملف عرض من بيانات المشروع الموجودة:
+
+```bash
+python scripts/create_demo_workbook.py
+```
+
+سينشأ الملف هنا:
+
+```text
+demo/basira-demo.xlsx
+```
+
+ثم:
+
+1. افتحي الموقع المحلي واستخدمي قيماً تجريبية غير فارغة في واجهة الدخول؛ لا تدخلي بيانات دخول حقيقية.
+2. ارفعي `demo/basira-demo.xlsx`.
+3. جرّبي أحد الأسئلة:
+
+   - `حلل متجري بالكامل`
+   - `كم عندي طلب متأخر؟`
+   - `ما إجمالي المبيعات؟`
+   - `وش أهم فرص تحسين أداء متجري؟`
+   - `وش أول قرار إداري لازم أتخذه؟`
+
+4. راجعي المؤشرات والرسوم والتوصيات.
+5. اختاري **تحميل التقرير PDF** للحصول على تقرير عربي جاهز للمشاركة.
+
+## التشغيل المحلي
+
+### تشغيل الخلفية
+
+من جذر المشروع:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m uvicorn backend.app.main:app --reload
+```
+
+الخدمة تعمل على:
+
+```text
+http://127.0.0.1:8000
+```
+
+روابط المراجعة:
+
+- Swagger: `http://127.0.0.1:8000/docs`
+- فحص الجاهزية: `http://127.0.0.1:8000/healthz`
+
+### تشغيل الواجهة
+
+في Terminal جديد:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+افتحي رابط Vite الذي يظهر، مثل `http://localhost:5173`. يسمح التطبيق بأي منفذ محلي يختاره Vite.
+
+## النشر على Render
+
+المشروع مجهز ليعمل كخدمة ويب واحدة: يبني Docker واجهة React، ثم يعرضها FastAPI من العنوان نفسه. افتراضيًا يعمل Docker في وضع العرض العام بالبيانات التجريبية فقط. يجب إبقاء هذا الوضع مفعّلًا عند النشر العام.
+
+1. اضغطي زر **Deploy to Render** أعلى الصفحة.
+2. سجلي الدخول إلى Render واسمحي له بالوصول إلى المستودع عند الحاجة.
+3. راجعي الخدمة `basira-ai` واختاري خطة **Free** إذا كانت مناسبة لك.
+4. وافقي على النشر وانتظري اكتمال البناء.
+5. افتحي رابط الخدمة العام الذي يظهر في لوحة Render.
+
+إعدادات النشر موجودة في `render.yaml`، وفحص الجاهزية يستخدم `/healthz`. لا يحتاج تشغيل النسخة المنشورة مفتاح OpenAI أو Codex CLI؛ تعمل الإجابات والقواعد المحلية دون خدمات ذكاء اصطناعي خارجية. تأكدي من صلاحية بيانات العرض وأصوله للنشر قبل النشر.
+
+> الخطة المجانية قد تدخل في وضع السكون بعد فترة من عدم النشاط، لذلك قد يستغرق أول فتح بعد السكون وقتًا إضافيًا. راجعي [قيود Render المجانية](https://render.com/docs/free).
+
+### تجربة نسخة النشر عبر Docker
+
+```bash
+docker build -t basira-ai .
+docker run --rm -p 8000:8000 basira-ai
+```
+
+بعدها افتحي:
+
+```text
+http://localhost:8000
+```
+
+### إعدادات اختيارية
+
+| المتغير | الاستخدام |
+|---|---|
+| `PORT` | منفذ الاستضافة؛ تقرأه الخدمة تلقائيًا. |
+| `VITE_API_BASE_URL` | عنوان خلفية منفصلة عند بناء الواجهة بشكل مستقل. |
+| `BASIRA_ALLOWED_ORIGINS` | عناوين واجهات خارجية مسموحة، مفصولة بفواصل عند الحاجة. |
+| `BASIRA_PUBLIC_DEMO_ONLY` | إعداد تشغيل الخلفية؛ مفعّل افتراضيًا في Docker، يمنع رفع الملفات ويعطّل Codex. |
+| `VITE_BASIRA_PUBLIC_DEMO_ONLY` | إعداد بناء الواجهة؛ مفعّل افتراضيًا في Docker، يخفي تسجيل الدخول ورفع الملفات. |
+
+في النشر العام المعتاد بخدمة واحدة لا تحتاجين إلى ضبط متغيرات إضافية. لا تعطّلي وضع العرض العام على خدمة مكشوفة للإنترنت.
+
+## بنية المشروع
+
+```text
+Basira-AI/
+├── backend/app/
+│   ├── agents/                  وكلاء التحليل
+│   ├── routes/                  نقاط API
+│   ├── router/                  توجيه الأسئلة
+│   ├── services/                قراءة الملفات والمؤشرات والصياغة
+│   └── main.py                  التطبيق وخدمة ملفات الواجهة المنشورة
+├── frontend/
+│   ├── public/                  الخطوط وأيقونة بصيرة
+│   └── src/                     الواجهة والرسوم وتقارير PDF
+├── data/                        بيانات العرض الأساسية
+├── scripts/create_demo_workbook.py
+├── Dockerfile
+├── render.yaml
+├── requirements.txt
+└── README.md
+```
+
+## صيغة ملف Excel
+
+ورقة الطلبات مطلوبة، وورقة المنتجات اختيارية:
+
+| الحقل | أمثلة أسماء الأعمدة المقبولة |
+|---|---|
+| رقم الطلب | `order_id`, `order number`, `رقم الطلب` |
+| العميل | `customer`, `customer name`, `اسم العميل` |
+| حالة الطلب | `status`, `order status`, `حالة الطلب` |
+| قيمة الطلب | `sales`, `total`, `revenue`, `قيمة الطلب` |
+| المدينة | `city`, `location`, `المدينة` |
+| اسم المنتج | `name`, `product name`, `اسم المنتج` |
+| المخزون | `stock`, `inventory`, `المخزون` |
+| الكمية المباعة | `sold`, `units sold`, `الكمية المباعة` |
+
+الحد الأقصى للملف **10 ميجابايت**، مع فحوصات للملفات التالفة، القيم غير الصحيحة، وتجاوزات الحجم.
+
+## أهم واجهات API
+
+| المسار | الاستخدام |
+|---|---|
+| `GET /healthz` | فحص جاهزية الخدمة |
+| `POST /upload/ask` | رفع Excel وطرح سؤال (التشغيل المحلي فقط) |
+| `POST /demo/ask` | تحليل المتجر التجريبي وطرح الأسئلة بدون رفع ملف |
+| `POST /upload/insights` | استخراج مؤشرات المتجر (التشغيل المحلي فقط) |
+| `GET /dashboard/summary` | ملخص بيانات العرض |
+| `GET /orders` | الطلبات التجريبية |
+| `GET /orders/delayed` | الطلبات المتأخرة |
+
+## الاختبارات
+
+تعمل فحوصات الخلفية والواجهة تلقائيًا عبر GitHub Actions عند طلبات الدمج والتحديثات على الفرع الرئيسي. يمكن تشغيلها محليًا:
+
+```bash
+python -m pytest -q
+```
+
+```bash
+cd frontend
+npm test
+npm run lint
+npm run build
+```
+
+## حدود النسخة الحالية
+
+- تسجيل الدخول واجهة تجريبية، وليس نظام مصادقة حقيقيًا.
+- وضع العرض العام مخصص للبيانات التجريبية؛ يمنع رفع الملفات ويعطّل تحسين الردود عبر Codex.
+- استقبال بيانات تجار حقيقية يحتاج مصادقة وصلاحيات وصول حقيقية وحدودًا للطلبات ومراجعة للخصوصية والأمان قبل التشغيل العام.
+- التحليل لا يحتاج قاعدة بيانات، ولا تُحفظ الملفات المرفوعة كسجل دائم.
+- Codex CLI اختياري لتحسين الصياغة في البيئة المحلية فقط؛ عدم توفره لا يمنع عمل النظام.
+
+---
+
+**بصيرة — متجرك، برؤية أوضح.**

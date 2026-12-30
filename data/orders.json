@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1001,
+    "customer": "Ahmed",
+    "total": 320,
+    "status": "Pending",
+    "city": "Riyadh"
+  },
+  {
+    "id": 1002,
+    "customer": "Sara",
+    "total": 540,
+    "status": "Shipped",
+    "city": "Jeddah"
+  },
+  {
+    "id": 1003,
+    "customer": "Maha",
+    "total": 760,
+    "status": "Delayed",
+    "city": "Dammam"
+  }
+]

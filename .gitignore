@@ -1,0 +1,40 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+auth.json
+config.toml
+
+# macOS
+.DS_Store
+
+# Frontend dependencies and build
+frontend/node_modules/
+frontend/dist/
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+coverage/
+frontend/coverage/
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp/
+temp/
+
+# IDE files
+.vscode/
+.idea/

@@ -1,0 +1,122 @@
+.report-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 28px;
+  padding: 20px 23px;
+  border: 1px solid var(--sp-sand-border);
+  border-radius: 22px;
+  background: var(--sp-surface);
+  box-shadow: 0 12px 32px rgba(56, 82, 89, 0.06);
+}
+
+.report-download__details {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.report-download__icon {
+  display: grid;
+  width: 51px;
+  height: 51px;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--sp-primary-soft);
+  color: var(--sp-primary);
+}
+
+.report-download__details h2 {
+  margin: 0;
+  color: var(--sp-text);
+  font-size: 20px;
+}
+
+.report-download__details p {
+  margin: 4px 0 0;
+  color: var(--sp-muted);
+  font-size: 14px;
+}
+
+.report-download__button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 17px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(110deg, var(--sp-primary-deep), var(--sp-primary));
+  color: var(--sp-surface);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.report-download__button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.report-download__button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.report-download__spinner {
+  animation: report-download-spin 1s linear infinite;
+}
+
+.report-download__error {
+  flex-basis: 100%;
+  margin: 0;
+  color: #b44b43;
+  font-size: 14px;
+}
+
+@keyframes report-download-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .report-download {
+    align-items: stretch;
+    padding: 17px;
+  }
+
+  .report-download__button {
+    width: 100%;
+  }
+
+  .report-download__details {
+    min-width: 0;
+  }
+
+  .report-download__details h2 {
+    font-size: 18px;
+  }
+
+  .report-download__details p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 380px) {
+  .report-download {
+    padding: 15px 13px;
+  }
+
+  .report-download__icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+  }
+}
