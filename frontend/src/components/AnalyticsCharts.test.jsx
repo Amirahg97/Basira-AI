@@ -53,6 +53,18 @@ describe("Basira analytics charts", () => {
     expect(screen.queryByText("متأخر")).not.toBeInTheDocument();
   });
 
+  it("includes processing and other order statuses in the distribution", () => {
+    render(
+      <OrdersChart
+        counts={{ completed: 13, pending: 3, processing: 1, delayed: 5, cancelled: 1, returned: 1, other: 2 }}
+      />,
+    );
+
+    expect(screen.getByText("26")).toBeInTheDocument();
+    expect(screen.getByText("قيد المعالجة")).toBeInTheDocument();
+    expect(screen.getByText("أخرى")).toBeInTheDocument();
+  });
+
   it("shows a clear empty state when no orders are available", () => {
     render(<OrdersChart counts={{}} />);
 

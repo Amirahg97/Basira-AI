@@ -55,7 +55,7 @@ def build_workbook_without_products():
     return content.getvalue()
 
 
-def build_dashboard_workbook(include_products=True, delayed=True):
+def build_dashboard_workbook(include_products=True, delayed=True, extra_statuses=()):
     content = BytesIO()
     statuses = [
         "Completed",
@@ -68,6 +68,8 @@ def build_dashboard_workbook(include_products=True, delayed=True):
         statuses.append("Delayed")
     else:
         statuses.append("Completed")
+
+    statuses.extend(extra_statuses)
 
     orders = [
         {
@@ -190,10 +192,25 @@ class UploadRouteTests(unittest.TestCase):
             {
                 "completed": 1,
                 "pending": 1,
+                "processing": 0,
+                "other": 0,
                 "delayed": 1,
                 "cancelled": 1,
                 "returned": 1,
             },
+        )
+
+    def test_dashboard_accounts_for_processing_and_unrecognized_statuses(self):
+        response = self._dashboard_response(
+            build_dashboard_workbook(extra_statuses=("Processing", "Awaiting review"))
+        )
+        self.assertEqual(response.status_code, 200)
+        dashboard = response.json()["data"]["dashboard"]
+        self.assertEqual(dashboard["order_status_counts"]["processing"], 1)
+        self.assertEqual(dashboard["order_status_counts"]["other"], 1)
+        self.assertEqual(
+            sum(dashboard["order_status_counts"].values()),
+            dashboard["metrics"]["total_orders"],
         )
 
     def test_dashboard_recommendations_follow_detected_conditions(self):

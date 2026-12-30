@@ -93,6 +93,25 @@ describe("Arabic PDF merchant reports", () => {
     );
   });
 
+  it("includes processing and unclassified orders in the PDF distribution", () => {
+    const model = buildReportModel({
+      type: "dashboard",
+      data: {
+        dashboard: {
+          metrics: { total_orders: 26 },
+          order_status_counts: {
+            completed: 13, pending: 3, processing: 1, delayed: 5,
+            cancelled: 1, returned: 1, other: 2,
+          },
+        },
+      },
+    });
+
+    expect(model.orderDistribution.map((item) => item.label)).toContain("قيد المعالجة");
+    expect(model.orderDistribution.map((item) => item.label)).toContain("أخرى");
+    expect(model.orderDistribution.reduce((sum, item) => sum + item.count, 0)).toBe(26);
+  });
+
   it("preserves structured Arabic findings without inventing unavailable metrics", () => {
     const model = buildReportModel({
       type: "message",

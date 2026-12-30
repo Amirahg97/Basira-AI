@@ -41,6 +41,15 @@ class DemoModeTests(unittest.TestCase):
             "فلاتر الترشيح",
         )
 
+    def test_demo_status_distribution_accounts_for_all_orders(self):
+        dashboard = self._ask("حلل متجري بالكامل").json()["data"]["dashboard"]
+        counts = dashboard["order_status_counts"]
+
+        self.assertEqual(counts["processing"], 1)
+        self.assertEqual(counts["other"], 0)
+        self.assertEqual(sum(counts.values()), dashboard["metrics"]["total_orders"])
+        self.assertEqual(dashboard["metrics"]["processing_orders"], 1)
+
     def test_demo_answers_follow_up_order_questions_without_excel(self):
         response = self._ask("كم عندي طلب متأخر؟")
 

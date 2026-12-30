@@ -2,6 +2,8 @@
 
 > **متجرك، برؤية أوضح.**
 
+**[Live demo | جرّب بصيرة مباشرة](https://basira-ai-rh2h.onrender.com/)** — sample data only, no login or upload. The free host may take about a minute to wake up after inactivity.
+
 [![Project checks](https://github.com/Amirahg97/Basira-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Amirahg97/Basira-AI/actions/workflows/ci.yml)
 
 ## English overview

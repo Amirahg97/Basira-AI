@@ -218,10 +218,15 @@ class ResponseFormatter:
             order_status_counts = {
                 "completed": metrics.get("completed_orders", 0),
                 "pending": metrics.get("pending_orders", 0),
+                "processing": metrics.get("processing_orders", 0),
                 "delayed": metrics.get("delayed_orders", 0),
                 "cancelled": metrics.get("cancelled_orders", 0),
                 "returned": metrics.get("returned_orders", 0),
             }
+            # Keep the distribution exhaustive without misclassifying unfamiliar statuses.
+            order_status_counts["other"] = max(
+                0, total_orders - sum(order_status_counts.values())
+            )
             recommendations = self._dashboard_recommendations(
                 metrics,
                 inventory,
@@ -257,6 +262,7 @@ class ResponseFormatter:
                         "completed"
                     ],
                     "pending_orders": order_status_counts["pending"],
+                    "processing_orders": order_status_counts["processing"],
                     "delayed_orders": order_status_counts["delayed"],
                     "cancelled_orders": order_status_counts[
                         "cancelled"

@@ -44,9 +44,11 @@ const METRIC_DEFINITIONS = [
 const ORDER_STATUS_DEFINITIONS = [
   ["completed", "مكتملة", "#397f98"],
   ["pending", "معلقة", "#c6aa82"],
+  ["processing", "قيد المعالجة", "#8e78b3"],
   ["delayed", "متأخرة", "#b44b43"],
   ["cancelled", "ملغاة", "#87939a"],
   ["returned", "مسترجعة", "#a47b58"],
+  ["other", "أخرى", "#b6a7a0"],
 ];
 
 function normalizeRecommendation(value) {

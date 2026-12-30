@@ -16,9 +16,11 @@ import {
 const ORDER_STATUSES = [
   { key: "completed", name: "مكتمل", color: "#548c78" },
   { key: "pending", name: "قيد الانتظار", color: "#c3a77f" },
+  { key: "processing", name: "قيد المعالجة", color: "#8e78b3" },
   { key: "delayed", name: "متأخر", color: "#c57467" },
   { key: "cancelled", name: "ملغي", color: "#87969d" },
   { key: "returned", name: "مرتجع", color: "#77a6b3" },
+  { key: "other", name: "أخرى", color: "#b6a7a0" },
 ];
 
 function OrdersChart({ counts = {} }) {
