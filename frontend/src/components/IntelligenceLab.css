@@ -38,3 +38,5 @@
 .intel-citations small { display:block; text-align:left; font:12px/1.6 system-ui; color:var(--sp-muted); overflow-wrap:anywhere; }
 .intel-error { color:#922f33; }
 @media(max-width:480px) { .intel-input-row { flex-direction:column; } .intel-input-row button { width:100%; } .intel-examples button { flex:1 1 42%; } }
+
+.intel-match { display:inline-block; margin-top:7px; padding:3px 8px; border-radius:6px; color:var(--sp-primary-deep); background:var(--sp-primary-soft); font-size:.84rem; }

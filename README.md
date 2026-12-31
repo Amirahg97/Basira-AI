@@ -262,8 +262,8 @@ financial calculations, and visual identity. Open the synthetic demo and scroll 
 - **LangGraph:** a bounded supervisor, retrieval, analytics, evidence-ranking,
   composition and verification workflow.
 - **Retrieval-augmented answers:** an original, versioned Arabic retail knowledge
-  base, multilingual lexical matching, passage IDs and source citations. This is
-  lexical RAG; embeddings and pgvector are planned, not implemented.
+  base, multilingual hybrid lexical/latent-semantic matching, passage IDs and
+  source citations. Optional pgvector retrieval is available in private local mode.
 - **Verified facts:** the existing financial engine supplies all metrics. The
   composer renders only curated passages and computed aggregates; the optional
   model cannot invent a number or execute a business action.
@@ -301,3 +301,19 @@ The original deterministic reports are unaffected. Reproduce the evaluation
 using `python scripts/evaluate_predictive.py`. Consult the
 [predictive analytics architecture and evaluation](docs/basira-2-predictive.md)
 for data, model assumptions, split dates and limitations.
+
+## Basira 2.0 — Semantic retrieval and persistence
+
+The intelligence lab now has offline bilingual dense LSA embeddings and a
+hybrid retrieval policy. An optional local PostgreSQL + pgvector integration
+provides versioned migrations, scoped synthetic store/snapshot/report/turn
+repositories, and exact vector search with provenance validation. Public demo
+mode remains offline and never connects to a database.
+
+On a small designed 20-question domain benchmark, top-three citation recall
+improved from 4/20 lexical to 19/20 hybrid; both abstained on 8/8 unsupported
+questions. This is a targeted regression benchmark, not production accuracy.
+The default LSA embeddings are not a pretrained neural embedding model.
+
+See the [semantic retrieval and persistence guide](docs/basira-2-semantic.md)
+for optional setup, reproduction, results and known limitations.

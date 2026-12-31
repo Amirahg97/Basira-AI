@@ -23,3 +23,5 @@ langsmith==0.18.4
 scikit-learn==1.8.0
 numpy==2.3.5
 threadpoolctl==3.6.0
+psycopg[binary]==3.3.11
+pgvector==0.5.1

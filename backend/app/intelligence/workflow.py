@@ -5,7 +5,8 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 from langsmith import tracing_context
 
-from backend.app.intelligence.knowledge import normalize, retrieve
+from backend.app.intelligence.knowledge import normalize
+from backend.app.intelligence.retrieval import search
 from backend.app.intelligence.provider import rank_evidence
 from backend.app.services.business_insights import BusinessInsightsEngine
 from backend.app.services.data_service import DataService
@@ -17,6 +18,7 @@ class State(TypedDict, total=False):
     documents: list[dict]
     facts: list[dict]
     mode: str
+    retrieval_mode: str
     trace: list[str]
     answer: str
     citations: list[dict]
@@ -76,8 +78,8 @@ def analytics(state: State) -> dict:
 
 
 def retrieval(state: State) -> dict:
-    documents = retrieve(state["question"])
-    return {"documents": documents, "status": "grounded" if documents else "no_evidence",
+    documents, retrieval_mode = search(state["question"])
+    return {"documents": documents, "retrieval_mode": retrieval_mode, "status": "grounded" if documents else "no_evidence",
             "trace": state["trace"] + ["retrieval"]}
 
 
@@ -88,7 +90,7 @@ def rank(state: State) -> dict:
 
 def compose(state: State) -> dict:
     status = state["status"]
-    citations = [{k: doc[k] for k in ("id", "title", "text", "source")}
+    citations = [{k: doc[k] for k in ("id", "title", "text", "source", "source_uri", "sha256", "retrieval_score", "match")}
                  for doc in state.get("documents", [])]
     if status == "blocked":
         answer = "لا يمكن تنفيذ طلب يتضمن تجاوز الضوابط أو كشف معلومات حساسة. اسألي عن مؤشرات المتجر التجريبي."
@@ -135,4 +137,5 @@ def answer_demo(question: str) -> dict:
         result = _GRAPH.invoke({"question": question, "trace": []})
     return {**{k: result[k] for k in ("status", "answer", "citations", "trace")},
             "facts": result.get("facts", []), "mode": result.get("mode", "local_retrieval"),
+            "retrieval_mode": result.get("retrieval_mode", "not_run"),
             "dataset": "synthetic_demo", "elapsed_ms": round((perf_counter() - start) * 1000, 1)}

@@ -54,3 +54,16 @@ data, file, model URL, or credentials. Training is lazy and the response
 is cached in-process. Risk estimates and anomaly alerts are advisory and
 do not execute purchases or infer fraud. Real-world deployment requires
 separate data quality, authorization, evaluation and resource controls.
+
+### Semantic index and synthetic database
+
+The public demo always uses in-memory hybrid retrieval; database access
+requires explicit private opt-in, and the graph accepts only versioned
+corpus passage identifiers, checksums and validated similarity scores.
+The private database receives a query vector, which may contain information
+about its input; use only a trusted database. No raw user question or
+uploaded workbook is persisted by the web API. The migration/seed CLI
+writes explicitly curated synthetic records only. Repository queries are
+parameterized and store-scoped; they are not authorization or row-level
+security. Production user accounts, RLS, restricted roles and access
+controls are outstanding. See [semantic setup](docs/basira-2-semantic.md).

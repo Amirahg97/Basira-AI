@@ -10,7 +10,7 @@ analytics continue to work. This phase adds a separately scoped endpoint
 flowchart TD
     UI[Arabic demo lab] --> API[FastAPI validation]
     API --> S[Supervisor: bounded scope]
-    S -->|Allowed| R[Lexical retrieval: curated passages]
+    S -->|Allowed| R[Hybrid retrieval: curated passages]
     S -->|Blocked| C[Deterministic composer]
     R -->|No evidence| C
     R -->|Evidence found| A[Analytics: existing financial engine]
@@ -30,9 +30,10 @@ compute financial figures, request tools, or produce arbitrary answer text.
 No raw user question, order row, customer record or financial aggregate is
 sent to that adapter. Graph tracing is disabled for this workflow.
 
-The knowledge base uses normalization and token overlap, not embeddings:
-it is intentionally small, local, and auditable. Unsupported questions with
-no matches abstain. Keyword overlap and injection patterns are imperfect;
+Phase 1 originally used normalization and token overlap; Phase 3 adds local
+latent-semantic embeddings and private opt-in pgvector. The knowledge base
+remains intentionally small and auditable. Unsupported questions should
+abstain, but lexical overlap, similarity heuristics and injection patterns are imperfect;
 this is not a comprehensive prompt-injection or production security system.
 
 ### Local configuration (optional)
@@ -70,11 +71,21 @@ an Isolation Forest identifies unusual sales and return patterns. An Arabic
 dashboard shows model evaluation, demand, risks and alerts. All training and
 evaluation use a separate seeded synthetic history, never real uploaded data.
 
+## Phase 3: PostgreSQL and semantic retrieval (implemented for synthetic data)
+
+The new [semantic retrieval and persistence module](basira-2-semantic.md)
+adds offline bilingual LSA embeddings, hybrid lexical/semantic retrieval,
+versioned PostgreSQL migrations, store-scoped synthetic snapshots, reports
+and conversation turns, and optional private pgvector cosine search.
+The public demo requires no database and does not store user queries.
+Local actual PostgreSQL and pgvector integration tests passed; the dedicated
+CI job tests the PostgreSQL 16 service. This phase does not introduce
+production authentication or deploy paid infrastructure.
+
 ## Subsequent phases
 
 | Phase | Deliverable | Acceptance criteria |
 |---|---|---|
-| 3 | Persistence and semantic search | PostgreSQL migrations, pgvector embeddings, document ingestion with provenance, retrieval evaluation against lexical baseline; isolated stores and records; no real data in public demo. |
 | 4 | Security and production orchestration | Server-side authentication, role/tenant authorization, scoped retrieval, tests for cross-tenant access, rate limiting, secrets management and audited supervisor decisions; richer LLM synthesis only after grounding validation. |
 | 5 | Quality and operations | Versioned evaluation datasets, citation correctness, groundedness and abstention metrics, coverage, end-to-end tests, redacted structured logs, latency/error counters, deployment and rollback checks. |
 | 6 | Integrated experience | Extend the existing brand-matched dashboard with forecast intervals, stockout priority, anomaly review and actionable recommendations; document limitations and validated results. |

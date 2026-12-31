@@ -2,7 +2,7 @@ import { useState } from "react";
 import { askDemoIntelligence } from "../services/api";
 import "./IntelligenceLab.css";
 
-const examples = ["كيف أحسن المبيعات؟", "ما وضع المخزون؟", "كيف أخفض المرتجعات؟", "هل يمكن التنبؤ بالطلب؟"];
+const examples = ["كيف أحسن المبيعات؟", "ما وضع المخزون؟", "كيف أخفض المرتجعات؟", "هل يمكن التنبؤ بالطلب؟", "رفوف المحل فاضية"];
 const agents = {
   supervisor: "المشرف", retrieval: "استرجاع الأدلة", analytics: "محلل البيانات",
   ranking: "ترتيب الأدلة", compose: "صياغة الإجابة", verify: "التحقق",
@@ -11,6 +11,11 @@ const modes = {
   local_retrieval: "استرجاع محلي · دون نموذج خارجي",
   llm_ranked: "ترتيب الأدلة بنموذج لغوي",
   local_fallback: "استرجاع محلي · تعذر النموذج الخارجي",
+};
+const retrievalModes = {
+  hybrid_local: "بحث دلالي هجين محلي",
+  hybrid_pgvector: "بحث دلالي عبر PostgreSQL · pgvector",
+  hybrid_local_fallback: "بحث دلالي محلي · تعذر pgvector",
 };
 const statuses = { grounded: "إجابة مدعومة بالأدلة", no_evidence: "أدلة غير كافية", blocked: "طلب مرفوض" };
 const format = new Intl.NumberFormat("ar-SA", { maximumFractionDigits: 2 });
@@ -42,9 +47,9 @@ export default function IntelligenceLab() {
         <div>
           <p className="intel-kicker">بصيرة 2.0 · بيانات اصطناعية</p>
           <h2 id="intel-heading">مختبر الذكاء المدعوم بالأدلة</h2>
-          <p>توصيات إدارية موثقة، مع مؤشرات محسوبة مباشرة من المتجر التجريبي.</p>
+          <p>يفهم الأسئلة بصياغات مختلفة من خلال البحث النصي والدلالي، مع أدلة ومؤشرات المتجر التجريبي.</p>
         </div>
-        <span className="intel-technology" dir="ltr">LangGraph · RAG</span>
+        <span className="intel-technology" dir="ltr">LangGraph · Hybrid RAG</span>
       </header>
       <div className="intel-examples" aria-label="أسئلة مقترحة">
         {examples.map((example) => (
@@ -66,6 +71,7 @@ export default function IntelligenceLab() {
           <div className="intel-result-meta">
             <strong>{statuses[result.status]}</strong>
             <span>{modes[result.mode]}</span>
+            {retrievalModes[result.retrieval_mode] && <span>{retrievalModes[result.retrieval_mode]}</span>}
             <span dir="ltr">{format.format(result.elapsed_ms)} ms</span>
           </div>
           <ol className="intel-trace" aria-label="خطوات معالجة السؤال">
@@ -97,6 +103,8 @@ export default function IntelligenceLab() {
                 <article id={`evidence-${doc.id}`} key={doc.id}>
                   <strong>{doc.title}</strong>
                   <small dir="ltr">{doc.source} / {doc.id}</small>
+                  {doc.match && <span className="intel-match">{doc.match === "semantic" ? "مطابقة دلالية" : "مطابقة نصية ودلالية"}</span>}
+                  {doc.source_uri && <small dir="ltr">{doc.source_uri}</small>}
                 </article>
               ))}
             </div>
