@@ -1,4 +1,4 @@
-# بصيرة | Basira
+# بصيرة | Basira 2.0
 
 > **متجرك، برؤية أوضح.**
 
@@ -8,23 +8,26 @@
 
 ## English overview
 
-**Basira (StorePilot AI)** is an Arabic-language business analytics assistant
-for merchants. It translates operational data into a responsive dashboard,
-natural-language insights, actionable recommendations, and exportable Arabic PDF reports.
+**Basira 2.0 (formerly StorePilot AI)** is an Arabic-language merchant
+intelligence platform that combines deterministic retail analytics, a
+bounded evidence-grounded multi-stage workflow, time-series forecasting,
+inventory risk simulation, anomaly detection and human-reviewed decision
+support in one responsive interface.
 
 - **Problem:** Merchants need meaningful insights from orders, sales and
   inventory data without building their own reporting tools.
 - **Approach:** FastAPI routes questions to specialized analysis components.
   Deterministic calculations provide the business facts; optional local
   Codex CLI enhancement can improve wording in development mode.
-- **Stack:** Python · FastAPI · Pandas · OpenPyXL · React · Vite · Docker.
+- **Stack:** Python · FastAPI · Pandas · LangGraph · scikit-learn · PostgreSQL/pgvector · React · JavaScript · Vite · Docker.
+- **Evidence:** [System architecture & release guide](docs/basira-2-release.md) · [Forecast evaluation](docs/basira-2-predictive.md) · [Quality benchmark](docs/basira-2-quality.md) · [Security limitations](docs/basira-2-security.md).
 - **Portfolio demo:** Explore a bundled example store with 24 orders,
   SAR 12,800 in sales, and five delayed orders. No account or upload is required.
 
 This public portfolio snapshot contains only the project’s reviewed current files and bundled synthetic demo data.
 The original development repository and its history are intentionally not included.
 
-This is a portfolio prototype, not production-ready authentication or
+This is a portfolio prototype, not a production-certified commerce platform or
 an autonomous LLM-based decision system. The public Docker demo disables
 workbook uploads and local LLM enhancement; see [security and privacy](SECURITY.md).
 
@@ -41,6 +44,8 @@ Screenshots of the running public-demo interface using the bundled example data.
 ![Basira Arabic welcome page](docs/screenshots/demo-entry.webp)
 
 ![Basira Arabic analytics dashboard](docs/screenshots/demo-dashboard.webp)
+
+![Basira 2.0 prioritized decision center](docs/screenshots/decision-center.webp)
 
 ## ماذا يقدم بصيرة؟
 
@@ -88,7 +93,7 @@ demo/basira-demo.xlsx
 
 ثم:
 
-1. افتحي الموقع المحلي واستخدمي قيماً تجريبية غير فارغة في واجهة الدخول؛ لا تدخلي بيانات دخول حقيقية.
+1. هيّئي حسابًا اصطناعيًا خاصًا وفق [دليل الأمان](docs/basira-2-security.md)، ثم سجّلي الدخول. ويمكن للمطور استخدام الوضع المحلي المعزول الصريح في الدليل لاختبار الملفات التجريبية فقط.
 2. ارفعي `demo/basira-demo.xlsx`.
 3. جرّبي أحد الأسئلة:
 
@@ -243,12 +248,108 @@ npm run build
 
 ## حدود النسخة الحالية
 
-- تسجيل الدخول واجهة تجريبية، وليس نظام مصادقة حقيقيًا.
+- تسجيل الدخول الخاص يستخدم مصادقة من الخادم وجلسات قابلة للإلغاء، مع صلاحيات وRLS؛ لا يزال تشغيل بيانات حقيقية يحتاج مراجعة أمنية مستقلة.
 - وضع العرض العام مخصص للبيانات التجريبية؛ يمنع رفع الملفات ويعطّل تحسين الردود عبر Codex.
-- استقبال بيانات تجار حقيقية يحتاج مصادقة وصلاحيات وصول حقيقية وحدودًا للطلبات ومراجعة للخصوصية والأمان قبل التشغيل العام.
+- تبقى بيانات التجار الحقيقية خارج العرض العام؛ يلزم تجهيز وتشغيل البنية الأمنية ومراجعة الخصوصية والتقييم الأمني قبل استخدامها.
 - التحليل لا يحتاج قاعدة بيانات، ولا تُحفظ الملفات المرفوعة كسجل دائم.
 - Codex CLI اختياري لتحسين الصياغة في البيئة المحلية فقط؛ عدم توفره لا يمنع عمل النظام.
 
 ---
 
 **بصيرة — متجرك، برؤية أوضح.**
+
+## Basira 2.0 — Evidence-grounded Intelligence Lab
+
+An incremental, demo-only intelligence layer that preserves the existing application,
+financial calculations, and visual identity. Open the synthetic demo and scroll to
+**مختبر الذكاء المدعوم بالأدلة** to try the new workflow.
+
+- **LangGraph:** a bounded supervisor, retrieval, analytics, evidence-ranking,
+  composition and verification workflow.
+- **Retrieval-augmented answers:** an original, versioned Arabic retail knowledge
+  base, multilingual hybrid lexical/latent-semantic matching, passage IDs and
+  source citations. Optional pgvector retrieval is available in private local mode.
+- **Verified facts:** the existing financial engine supplies all metrics. The
+  composer renders only curated passages and computed aggregates; the optional
+  model cannot invent a number or execute a business action.
+- **Optional real LLM adapter:** the OpenAI Responses API can rank evidence when
+  explicitly configured in a local installation; the public demo always uses the
+  local workflow without an API key. This phase does not provide free-form LLM chat.
+- **Evaluation:** golden retrieval cases, abstention, financial-integrity,
+  injection-boundary, provider-mock and UI tests.
+
+Try the endpoint locally:
+
+```bash
+curl -X POST http://127.0.0.1:8000/demo/intelligence/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"كيف أحسن المبيعات؟"}'
+```
+
+See [architecture, configuration, evaluation and roadmap](docs/basira-2-roadmap.md)
+for the current scope and upcoming phases.
+
+## Basira 2.0 — Predictive analytics
+
+The demo now includes a separate on-demand **predictive dashboard** (عرض التوقعات),
+with reproducible synthetic daily/SKU history, a 14-day sales forecast with an
+uncertainty range, stockout-risk scenarios, and Isolation Forest alerts.
+
+| Evaluation on independent synthetic test days | Result |
+|---|---:|
+| Sales WAPE (Ridge) | 10.70% |
+| Seasonal-naive WAPE | 19.76% |
+| Anomaly precision / recall | 85.71% / 100% |
+
+These are synthetic benchmark results, not claims of production performance.
+The original deterministic reports are unaffected. Reproduce the evaluation
+using `python scripts/evaluate_predictive.py`. Consult the
+[predictive analytics architecture and evaluation](docs/basira-2-predictive.md)
+for data, model assumptions, split dates and limitations.
+
+## Basira 2.0 — Semantic retrieval and persistence
+
+The intelligence lab now has offline bilingual dense LSA embeddings and a
+hybrid retrieval policy. An optional local PostgreSQL + pgvector integration
+provides versioned migrations, scoped synthetic store/snapshot/report/turn
+repositories, and exact vector search with provenance validation. Public demo
+mode remains offline and never connects to a database.
+
+On a small designed 20-question domain benchmark, top-three citation recall
+improved from 4/20 lexical to 19/20 hybrid; both abstained on 8/8 unsupported
+questions. This is a targeted regression benchmark, not production accuracy.
+The default LSA embeddings are not a pretrained neural embedding model.
+
+See the [semantic retrieval and persistence guide](docs/basira-2-semantic.md)
+for optional setup, reproduction, results and known limitations.
+
+## Basira 2.0 — private authentication and tenant security
+
+The private synthetic workspace supports server-side Argon2id authentication,
+revocable opaque sessions, three roles, restricted PostgreSQL runtime
+credentials and forced row-level security. The public demo remains accountless
+and upload-free. Rate limits, scope-aware audit events and pre-upload
+authorization are enforced on the backend. See
+[the private workspace security guide](docs/basira-2-security.md) for
+provisioning, evaluation and remaining deployment/security prerequisites.
+
+## Basira 2.0 — quality evaluation and operations
+
+A versioned offline benchmark tests the full evidence-grounded workflow,
+with citation integrity, relevance, numerical correctness, refusals and
+model-adapter contract tests. An evaluation panel in the Arabic demo
+shows measured results, including limitations. The baseline new-question
+Recall@3 is 75% and exact citation provenance is 22/22; these are small
+synthetic regression measurements, not live LLM performance. Backend CI
+enforces code coverage and publishes quality artifacts. Optional
+operator-only metrics track bounded latency and error counts without raw
+request data. See the [quality and operations guide](docs/basira-2-quality.md).
+
+## Basira 2.0 — executive decision center
+
+The predictive dashboard derives recommendations from the same versioned
+synthetic forecast, simulated inventory risk and historical anomaly
+signals. Filter the prioritized plan by category or severity, inspect the
+evidence, review steps and follow source links. Review checkmarks are local
+and do not execute an action. See the
+[system architecture and decision policy](docs/basira-2-release.md).

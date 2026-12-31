@@ -1,7 +1,7 @@
 {
   "name": "frontend",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:browser": "node scripts/browser-acceptance.mjs"
+    "test:browser": "node scripts/browser-acceptance.mjs",
+    "test:public-smoke": "node scripts/public-smoke.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.42.2",

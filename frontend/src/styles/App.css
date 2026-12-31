@@ -30,3 +30,12 @@
     padding-left: max(8px, env(safe-area-inset-left));
   }
 }
+
+.workspace-nav { margin:16px 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.workspace-nav a { display:flex; flex-direction:column; text-decoration:none; color:var(--sp-text); padding:12px 14px; border:1px solid var(--sp-sand-border); background:var(--sp-surface); border-radius:12px; transition:background .15s; min-width:0; }
+.workspace-nav a:hover { background:var(--sp-primary-pale); }
+.workspace-nav a:focus-visible { outline:3px solid #397f98; outline-offset:2px; }
+.workspace-nav strong { color:var(--sp-primary-deep); font-size:.96rem; }
+.workspace-nav span { color:var(--sp-muted); font-size:.76rem; margin-top:3px; }
+#analysis-workspace,#predictive-workspace,#intelligence-workspace,#predict-forecast,#predict-stock,#predict-anomalies { scroll-margin-top:16px; }
+@media(max-width:600px) { .workspace-nav { gap:6px; } .workspace-nav a { padding:9px 6px; text-align:center; } .workspace-nav strong { font-size:.82rem; } .workspace-nav span { display:none; } }

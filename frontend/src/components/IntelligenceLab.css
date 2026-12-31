@@ -1,0 +1,50 @@
+.intel-lab {
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-sand-border);
+  border-radius: 23px;
+  margin-top: 24px;
+  padding: clamp(18px, 3vw, 30px);
+  box-shadow: 0 10px 35px var(--sp-shadow);
+}
+.intel-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.intel-header h2 { margin: 2px 0 5px; font-size: clamp(1.35rem, 3vw, 1.8rem); color:var(--sp-text); line-height: 1.5; }
+.intel-header p { margin:0; color:var(--sp-muted); }
+.intel-header .intel-kicker { color:var(--sp-primary-deep); font-weight:700; font-size:.9rem; }
+.intel-technology { background:var(--sp-primary-soft); color:var(--sp-primary-deep); font:600 12px/1.5 system-ui; border-radius:8px; padding:8px 10px; }
+.intel-examples { display:flex; gap:8px; flex-wrap:wrap; margin:20px 0; }
+.intel-examples button { background:var(--sp-primary-pale); border:1px solid #cbdfe5; color:var(--sp-primary-deep); border-radius:9px; padding:8px 12px; cursor:pointer; }
+.intel-examples button:hover { background:var(--sp-primary-soft); }
+.intel-form label { display:block; font-weight:700; margin-bottom:6px; }
+.intel-input-row { display:flex; gap:10px; }
+.intel-input-row input { flex:1; min-width:0; padding:11px; border:1px solid #b5cbd1; border-radius:10px; background:#fff; color:var(--sp-text); }
+.intel-input-row button { border:0; padding: 12px 18px; border-radius:10px; background:var(--sp-primary-deep); color:white; font-weight:700; cursor:pointer; }
+.intel-lab button:disabled { opacity:.55; cursor:not-allowed; }
+.intel-results { margin-top:20px; border-top:1px solid var(--sp-sand-border); padding-top:20px; }
+.intel-result-meta { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; color:var(--sp-muted); font-size:.92rem; }
+.intel-result-meta strong { color:var(--sp-primary-deep); }
+.intel-trace { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 20px; }
+.intel-trace li { font-size:.84rem; padding:6px 10px; background:var(--sp-primary-soft); border-radius:7px; color:var(--sp-primary-deep); }
+.intel-trace li::before { content:"✓ "; font-weight:bold; }
+.intel-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:10px; }
+.intel-facts article { border:1px solid var(--sp-sand-border); border-radius:12px; padding:14px; background:var(--sp-sand-soft); }
+.intel-facts article p { margin:0 0 7px; color:var(--sp-muted); line-height:1.5; }
+.intel-facts article strong { display:block; font-size:1.65rem; color:var(--sp-text); }
+.intel-facts article small { font-size:.9rem; }
+.intel-facts article span { font-size:.8rem; color:var(--sp-muted); }
+.intel-answer h3, .intel-citations h3 { margin:22px 0 8px; color:var(--sp-primary-deep); font-size:1.1rem; }
+.intel-answer li { line-height:1.9; margin-bottom:10px; }
+.intel-answer a { color:var(--sp-primary-deep); font-size:.85rem; white-space:nowrap; }
+.intel-citations article { padding:12px; border:1px solid var(--sp-sand-border); border-radius:8px; margin-top:8px; }
+.intel-citations small { display:block; text-align:left; font:12px/1.6 system-ui; color:var(--sp-muted); overflow-wrap:anywhere; }
+.intel-error { color:#922f33; }
+@media(max-width:480px) { .intel-input-row { flex-direction:column; } .intel-input-row button { width:100%; } .intel-examples button { flex:1 1 42%; } }
+
+.intel-match { display:inline-block; margin-top:7px; padding:3px 8px; border-radius:6px; color:var(--sp-primary-deep); background:var(--sp-primary-soft); font-size:.84rem; }
+
+.intel-quality { margin-top:20px; padding:14px 16px; border:1px solid var(--sp-sand-border); border-radius:14px; background:var(--sp-surface); }
+.intel-quality-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.intel-quality-header h3 { margin:0 0 4px; color:var(--sp-text); font-size:1.05rem; }
+.intel-quality-header p,.intel-quality-note { margin:0; color:var(--sp-muted); font-size:.85rem; line-height:1.7; }
+.intel-quality-header button { border:1px solid var(--sp-sand-border); background:var(--sp-primary-soft); color:var(--sp-primary-deep); font-weight:700; border-radius:9px; padding:8px 14px; cursor:pointer; }
+.intel-quality-note { margin-top:10px; }
+.intel-quality .intel-facts { margin-top:13px; }

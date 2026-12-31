@@ -18,3 +18,11 @@ typing-inspection==0.4.2
 typing_extensions==4.16.0
 uvicorn==0.39.0
 xlrd==2.0.2
+langgraph==1.0.8
+langsmith==0.18.4
+scikit-learn==1.8.0
+numpy==2.3.5
+threadpoolctl==3.6.0
+psycopg[binary]==3.3.11
+pgvector==0.5.1
+argon2-cffi==25.1.0

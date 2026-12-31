@@ -12,7 +12,7 @@ class PublicDemoModeTests(unittest.TestCase):
         self.environment = patch.dict("os.environ", {"BASIRA_PUBLIC_DEMO_ONLY": "1"})
         self.environment.start()
         self.addCleanup(self.environment.stop)
-        self.client = TestClient(create_app())
+        self.client = TestClient(create_app(), client=("127.0.0.1", 50000))
 
     def test_upload_routes_are_blocked_before_parsing(self):
         with patch(
@@ -40,6 +40,6 @@ class PublicDemoModeTests(unittest.TestCase):
             LLMService(codex_path="/fake/codex")
 
     def test_local_mode_still_allows_workbook_validation(self):
-        with patch.dict("os.environ", {"BASIRA_PUBLIC_DEMO_ONLY": "0"}):
+        with patch.dict("os.environ", {"BASIRA_PUBLIC_DEMO_ONLY": "0", "BASIRA_LOCAL_WORKBOOKS": "1", "BASIRA_AUTH_DATABASE_URL": ""}):
             response = self.client.post("/upload/ask", data={"question": "حلل متجري"})
         self.assertEqual(response.status_code, 422)

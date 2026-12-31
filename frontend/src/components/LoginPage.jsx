@@ -4,12 +4,13 @@ import { LockKeyhole, Mail, Sparkles } from "lucide-react";
 import BrandIdentity from "./BrandIdentity";
 import "./LoginPage.css";
 
-function LoginPage({ onLogin, onDemo, demoOnly = false }) {
+function LoginPage({ onLogin, onDemo, demoOnly = false, localOnly = false, onLocal }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     if (!email.trim() || !password.trim()) {
@@ -17,8 +18,17 @@ function LoginPage({ onLogin, onDemo, demoOnly = false }) {
       return;
     }
 
+    if (loading) return;
     setError("");
-    onLogin();
+    setLoading(true);
+    try {
+      await onLogin(email.trim(), password);
+    } catch (error) {
+      setError(error.message || "تعذر تسجيل الدخول.");
+    } finally {
+      setPassword("");
+      setLoading(false);
+    }
   };
 
   return (
@@ -35,7 +45,7 @@ function LoginPage({ onLogin, onDemo, demoOnly = false }) {
         ) : (
           <>
             <p className="login-page__notice">
-              دخول محلي تجريبي فقط؛ لا تستخدمي بريدًا أو كلمة مرور حقيقية.
+              حساب خاص لمتجرك. سجلي الدخول بحساب أنشأه مسؤول النظام.
             </p>
             <form onSubmit={handleSubmit}>
               <label className="login-page__label" htmlFor="basira-email">
@@ -63,7 +73,7 @@ function LoginPage({ onLogin, onDemo, demoOnly = false }) {
               <div className="login-page__field">
                 <LockKeyhole size={20} color="var(--sp-muted)" />
                 <input
-                  autoComplete="off"
+                  autoComplete="current-password"
                   className="login-page__input"
                   id="basira-password"
                   onChange={(event) => setPassword(event.target.value)}
@@ -79,8 +89,8 @@ function LoginPage({ onLogin, onDemo, demoOnly = false }) {
                 </p>
               )}
 
-              <button className="login-page__submit" type="submit">
-                تسجيل الدخول
+              <button className="login-page__submit" type="submit" disabled={loading}>
+                {loading ? "جارٍ تسجيل الدخول…" : "تسجيل الدخول"}
               </button>
             </form>
 
@@ -90,9 +100,11 @@ function LoginPage({ onLogin, onDemo, demoOnly = false }) {
           </>
         )}
 
+        {localOnly && !demoOnly && <button type="button" className="login-page__demo" onClick={onLocal}>متابعة محليًا دون حساب (للتطوير فقط)</button>}
         <button
           className="login-page__demo"
           onClick={onDemo}
+          disabled={loading}
           type="button"
         >
           <Sparkles size={19} aria-hidden="true" />

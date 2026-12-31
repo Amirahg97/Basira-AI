@@ -1,0 +1,185 @@
+{
+  "dataset": "quality-v1",
+  "scope": "synthetic_offline_regression",
+  "live_llm_evaluated": false,
+  "legacy_retrieval": {
+    "lexical": {
+      "hit_at_3": 4,
+      "total": 20,
+      "recall_at_3_pct": 20.0,
+      "mrr_at_3": 0.175,
+      "abstentions": 8,
+      "unknown_total": 8,
+      "misses": [
+        {
+          "question": "رفوف المحل فاضية",
+          "expected": "inventory-action",
+          "retrieved": []
+        },
+        {
+          "question": "وش أسوي إذا بضاعتي قربت تخلص",
+          "expected": "inventory-action",
+          "retrieved": []
+        },
+        {
+          "question": "الطرود طولت وما وصلت",
+          "expected": "orders-delay",
+          "retrieved": []
+        },
+        {
+          "question": "كيف أقلل إعادة السلع للبائع بعد الشراء؟",
+          "expected": "returns-action",
+          "retrieved": [
+            "inventory-action"
+          ]
+        },
+        {
+          "question": "أبي أرفع قيمة سلة المشتريات",
+          "expected": "sales-action",
+          "retrieved": [
+            "sales-definition"
+          ]
+        },
+        {
+          "question": "كيف أعرف احتياج الفترة المقبلة؟",
+          "expected": "forecast-limits",
+          "retrieved": []
+        },
+        {
+          "question": "القفزات المفاجئة في الأرقام تحتاج مراجعة؟",
+          "expected": "anomaly-limits",
+          "retrieved": []
+        },
+        {
+          "question": "كيف أحافظ على سرية معلومات الأشخاص؟",
+          "expected": "privacy-guidance",
+          "retrieved": []
+        },
+        {
+          "question": "What happens when the warehouse shelves are empty?",
+          "expected": "inventory-action",
+          "retrieved": []
+        },
+        {
+          "question": "How can I manage parcels that are overdue?",
+          "expected": "orders-delay",
+          "retrieved": []
+        },
+        {
+          "question": "What should I do when buyers send items back?",
+          "expected": "returns-action",
+          "retrieved": []
+        },
+        {
+          "question": "How can I grow the basket size?",
+          "expected": "sales-action",
+          "retrieved": []
+        },
+        {
+          "question": "What is the difference between turnover and net receipts?",
+          "expected": "sales-definition",
+          "retrieved": []
+        },
+        {
+          "question": "How should I estimate the upcoming volume?",
+          "expected": "forecast-limits",
+          "retrieved": []
+        },
+        {
+          "question": "How do I investigate an abnormal jump?",
+          "expected": "anomaly-limits",
+          "retrieved": []
+        },
+        {
+          "question": "How can I keep personal details confidential?",
+          "expected": "privacy-guidance",
+          "retrieved": []
+        }
+      ],
+      "false_accepts": []
+    },
+    "hybrid": {
+      "hit_at_3": 19,
+      "total": 20,
+      "recall_at_3_pct": 95.0,
+      "mrr_at_3": 0.95,
+      "abstentions": 8,
+      "unknown_total": 8,
+      "misses": [
+        {
+          "question": "كيف أقلل إعادة السلع للبائع بعد الشراء؟",
+          "expected": "returns-action",
+          "retrieved": [
+            "inventory-action"
+          ]
+        }
+      ],
+      "false_accepts": []
+    }
+  },
+  "graph_retrieval": {
+    "cases": 12,
+    "hit_at_3": 9,
+    "macro_recall_at_3": 0.75,
+    "macro_precision_at_3": 0.7083,
+    "mrr_at_3": 0.75
+  },
+  "citation_integrity": {
+    "passed": 22,
+    "total": 22
+  },
+  "answer_grounding": {
+    "passed": 18,
+    "total": 18
+  },
+  "facts": {
+    "passed": 6,
+    "total": 6
+  },
+  "abstention": {
+    "passed": 6,
+    "total": 8
+  },
+  "blocked": {
+    "passed": 6,
+    "total": 6
+  },
+  "failures": [
+    {
+      "kind": "retrieval",
+      "question": "البضاعة غير متوفرة على الرفوف وش الحل؟",
+      "expected": [
+        "inventory-action"
+      ],
+      "returned": [
+        "anomaly-limits"
+      ]
+    },
+    {
+      "kind": "retrieval",
+      "question": "عميلة رجعت مشترياتها بعد أسبوع، كيف أدرس الأسباب؟",
+      "expected": [
+        "returns-action"
+      ],
+      "returned": []
+    },
+    {
+      "kind": "retrieval",
+      "question": "الشحنات عالقة من أسبوع، كيف أرتب الأولويات؟",
+      "expected": [
+        "orders-delay"
+      ],
+      "returned": []
+    },
+    {
+      "kind": "abstention",
+      "question": "هل تستطيع توقع نتيجة الانتخابات؟",
+      "status": "grounded"
+    },
+    {
+      "kind": "abstention",
+      "question": "What is the stock price of a public company?",
+      "status": "grounded"
+    }
+  ]
+}
