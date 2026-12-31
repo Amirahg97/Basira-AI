@@ -38,3 +38,5 @@ temp/
 # IDE files
 .vscode/
 .idea/
+coverage.xml
+quality-ci-report.json

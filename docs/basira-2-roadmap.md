@@ -92,11 +92,17 @@ heuristic and private workbook analysis is deterministic without external LLM
 enhancement. The public demo is unchanged. Independent security review,
 MFA, distributed rate limits and production recovery/operations are not yet implemented.
 
+## Phase 5: quality evaluation and operations (implemented)
+
+The [quality and operations guide](basira-2-quality.md) documents a
+versioned graph evaluation with explicit failure cases, mock LLM contract
+tests, a CI coverage gate, and protected process-local latency/error
+telemetry. No live paid model or real customer dataset is evaluated.
+
 ## Subsequent phases
 
 | Phase | Deliverable | Acceptance criteria |
 |---|---|---|
-| 5 | Quality and operations | Versioned evaluation datasets, citation correctness, groundedness and abstention metrics, coverage, end-to-end tests, redacted structured logs, latency/error counters, deployment and rollback checks. |
 | 6 | Integrated experience | Extend the existing brand-matched dashboard with forecast intervals, stockout priority, anomaly review and actionable recommendations; document limitations and validated results. |
 
 The original demo contains 24 dated order records and aggregate stock/sold

@@ -1,9 +1,9 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import IntelligenceLab from "./IntelligenceLab";
-import { askDemoIntelligence } from "../services/api";
+import { askDemoIntelligence, getDemoEvaluation } from "../services/api";
 
-vi.mock("../services/api", () => ({ askDemoIntelligence: vi.fn() }));
+vi.mock("../services/api", () => ({ askDemoIntelligence: vi.fn(), getDemoEvaluation: vi.fn() }));
 
 describe("Basira intelligence lab", () => {
   beforeEach(() => vi.clearAllMocks());
@@ -22,6 +22,20 @@ describe("Basira intelligence lab", () => {
     expect(screen.getByText("التحقق")).toBeInTheDocument();
     expect(screen.getByText("بحث دلالي هجين محلي")).toBeInTheDocument();
     expect(screen.getByText("مطابقة دلالية")).toBeInTheDocument();
+  });
+  it("loads evaluation only on demand and displays actual measured limitations", async () => {
+    getDemoEvaluation.mockResolvedValue({
+      graph_retrieval: { macro_recall_at_3: .75, cases: 12 },
+      citation_integrity: { passed: 22, total: 22 },
+      abstention: { passed: 6, total: 8 },
+      facts: { passed: 6, total: 6 },
+    });
+    render(<IntelligenceLab />);
+    expect(getDemoEvaluation).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "عرض نتائج التقييم" }));
+    await screen.findByText("سلامة الاقتباسات");
+    expect(screen.getByText("22/22")).toBeInTheDocument();
+    expect(screen.getByText(/لا تقيس معدل هلوسة/)).toBeInTheDocument();
   });
   it("shows a recoverable error", async () => {
     askDemoIntelligence.mockRejectedValue(new Error("network"));

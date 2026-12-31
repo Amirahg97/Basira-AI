@@ -45,7 +45,10 @@ def rank_evidence(documents: list[dict], transport=None) -> tuple[list[dict], st
         output = [part["text"] for item in payload.get("output", [])
                   if item.get("type") == "message"
                   for part in item.get("content", []) if part.get("type") == "output_text"]
-        ids = json.loads("".join(output))["ordered_ids"]
+        decoded = json.loads("".join(output))
+        if not isinstance(decoded, dict) or set(decoded) != {"ordered_ids"}:
+            raise ValueError("Unexpected evidence-ranking fields")
+        ids = decoded["ordered_ids"]
         by_id = {doc["id"]: doc for doc in documents}
         if not isinstance(ids, list) or len(ids) != len(by_id) or set(ids) != set(by_id):
             raise ValueError("Unverified evidence IDs")

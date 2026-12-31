@@ -149,3 +149,10 @@ export function createPrivateReport(token, snapshotId) {
     body: JSON.stringify({ snapshot_id: snapshotId }),
   });
 }
+
+export async function getDemoEvaluation() {
+  const response = await fetch(`${API_BASE_URL}/demo/intelligence/evaluation`);
+  const data = await readResponseBody(response);
+  if (!response.ok) throw new Error("تعذر تحميل تقرير التقييم.");
+  return data;
+}

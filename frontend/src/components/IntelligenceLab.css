@@ -40,3 +40,11 @@
 @media(max-width:480px) { .intel-input-row { flex-direction:column; } .intel-input-row button { width:100%; } .intel-examples button { flex:1 1 42%; } }
 
 .intel-match { display:inline-block; margin-top:7px; padding:3px 8px; border-radius:6px; color:var(--sp-primary-deep); background:var(--sp-primary-soft); font-size:.84rem; }
+
+.intel-quality { margin-top:20px; padding:14px 16px; border:1px solid var(--sp-sand-border); border-radius:14px; background:var(--sp-surface); }
+.intel-quality-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.intel-quality-header h3 { margin:0 0 4px; color:var(--sp-text); font-size:1.05rem; }
+.intel-quality-header p,.intel-quality-note { margin:0; color:var(--sp-muted); font-size:.85rem; line-height:1.7; }
+.intel-quality-header button { border:1px solid var(--sp-sand-border); background:var(--sp-primary-soft); color:var(--sp-primary-deep); font-weight:700; border-radius:9px; padding:8px 14px; cursor:pointer; }
+.intel-quality-note { margin-top:10px; }
+.intel-quality .intel-facts { margin-top:13px; }

@@ -7,6 +7,7 @@ from langsmith import tracing_context
 
 from backend.app.security.guardrails import is_prompt_injection
 from backend.app.intelligence.retrieval import search
+from backend.app.intelligence.semantic import passages
 from backend.app.intelligence.provider import rank_evidence
 from backend.app.services.business_insights import BusinessInsightsEngine
 from backend.app.services.data_service import DataService
@@ -90,10 +91,16 @@ def compose(state: State) -> dict:
 
 
 def verify(state: State) -> dict:
-    # Answers can only cite the curated passages returned by this invocation.
+    # Match both the exact approved passages and the composed answer. Merely
+    # containing a citation ID would not detect appended unsupported claims.
     citations = state["citations"]
+    approved = {doc["id"]: doc for doc in passages()}
+    keys = ("id", "title", "text", "source", "source_uri", "sha256")
+    valid = all(doc.get("id") in approved and all(
+        doc.get(key) == approved[doc["id"]][key] for key in keys) for doc in citations)
+    expected = " ".join(doc["text"] + f" [{doc['id']}]" for doc in citations) if valid else ""
     if state["status"] == "grounded" and (
-        not citations or any(f"[{doc['id']}]" not in state["answer"] for doc in citations)
+        not citations or not valid or state["answer"] != expected
     ):
         return {"status": "no_evidence", "answer": "تعذر التحقق من الأدلة.",
                 "citations": [], "facts": [], "trace": state["trace"] + ["verify"]}

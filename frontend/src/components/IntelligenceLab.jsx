@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { askDemoIntelligence } from "../services/api";
+import { askDemoIntelligence, getDemoEvaluation } from "../services/api";
 import "./IntelligenceLab.css";
 
 const examples = ["كيف أحسن المبيعات؟", "ما وضع المخزون؟", "كيف أخفض المرتجعات؟", "هل يمكن التنبؤ بالطلب؟", "رفوف المحل فاضية"];
@@ -26,6 +26,22 @@ export default function IntelligenceLab() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
 
+  const [evaluation, setEvaluation] = useState(null);
+  const [evaluationLoading, setEvaluationLoading] = useState(false);
+  const [evaluationError, setEvaluationError] = useState(false);
+
+  async function loadEvaluation() {
+    setEvaluationLoading(true);
+    setEvaluationError(false);
+    try {
+      setEvaluation(await getDemoEvaluation());
+    } catch {
+      setEvaluationError(true);
+    } finally {
+      setEvaluationLoading(false);
+    }
+  }
+
   async function submit(value) {
     if (!value.trim() || loading) return;
     setQuestion(value);
@@ -51,6 +67,28 @@ export default function IntelligenceLab() {
         </div>
         <span className="intel-technology" dir="ltr">LangGraph · Hybrid RAG</span>
       </header>
+      <div className="intel-quality">
+        <div className="intel-quality-header">
+          <div>
+            <h3>تقييم جودة الإجابات</h3>
+            <p>اختبارات قابلة لإعادة التشغيل على أسئلة اصطناعية، دون استدعاء نموذج خارجي.</p>
+          </div>
+          <button type="button" disabled={evaluationLoading}
+            onClick={loadEvaluation}>{evaluationLoading ? "جارٍ التحميل…" : evaluation ? "تحديث التقرير" : "عرض نتائج التقييم"}</button>
+        </div>
+        {evaluationError && <p role="alert" className="intel-error">تعذر تحميل التقرير. حاولي مجددًا.</p>}
+        {evaluation && (
+          <div aria-live="polite">
+            <div className="intel-facts">
+              <article><p>استرجاع الأدلة · Recall@3</p><strong>{format.format(100 * evaluation.graph_retrieval.macro_recall_at_3)}%</strong><span>{evaluation.graph_retrieval.cases} سؤالًا جديدًا</span></article>
+              <article><p>سلامة الاقتباسات</p><strong>{evaluation.citation_integrity.passed}/{evaluation.citation_integrity.total}</strong><span>مطابقة النص والمصدر</span></article>
+              <article><p>الامتناع عند غياب الأدلة</p><strong>{evaluation.abstention.passed}/{evaluation.abstention.total}</strong><span>حالات خارج النطاق</span></article>
+              <article><p>صحة المؤشرات المالية</p><strong>{evaluation.facts.passed}/{evaluation.facts.total}</strong><span>اختبارات البيانات الاصطناعية</span></article>
+            </div>
+            <p className="intel-quality-note">هذه نتائج مجموعة اختبار صغيرة؛ لا تقيس معدل هلوسة نموذج لغوي حقيقي ولا تضمن صحة الإجابات على بيانات جديدة.</p>
+          </div>
+        )}
+      </div>
       <div className="intel-examples" aria-label="أسئلة مقترحة">
         {examples.map((example) => (
           <button key={example} type="button" disabled={loading}

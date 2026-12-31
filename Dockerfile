@@ -33,4 +33,4 @@ USER basira
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "exec python -m uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "exec python -m uvicorn backend.app.main:app --no-access-log --host 0.0.0.0 --port ${PORT:-8000}"]

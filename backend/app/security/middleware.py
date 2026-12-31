@@ -25,10 +25,11 @@ async def enforce(request, call_next):
     account = path == "/auth" or path.startswith("/auth/")
     private = path == "/private" or path.startswith("/private/")
     demo = path == "/demo" or path.startswith("/demo/")
-    sensitive = account or private or upload
+    ops = path == "/ops/metrics"
+    sensitive = account or private or upload or ops
     if request.method == "OPTIONS":
         return _headers(await call_next(request), sensitive)
-    if public_demo_only() and sensitive:
+    if public_demo_only() and (account or private or upload):
         return _headers(response(403,"هذه الوظيفة غير متاحة في النسخة التجريبية العامة."),True)
 
     # Early rejection of oversized JSON; require a length for account/private
@@ -48,7 +49,7 @@ async def enforce(request, call_next):
         # Do not trust arbitrary X-Forwarded-For supplied by clients.
         ip = request.client.host if request.client else "unknown"
         kind, per_client, total = ("login",10,120) if path == "/auth/login" else (
-            ("upload",20,200) if upload else ("private",120,1200) if sensitive else ("demo",240,2000))
+            ("ops",20,120) if ops else ("upload",20,200) if upload else ("private",120,1200) if sensitive else ("demo",240,2000))
         for key, budget in ((("global",kind),total), (("client",kind,ip),per_client)):
             allowed,retry = limiter.allow(key,budget)
             if not allowed:

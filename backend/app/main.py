@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
+from backend.app.operations import Metrics, TelemetryMiddleware, router as operations_router
 from backend.app.security.limits import FixedWindowLimiter
 from backend.app.security.middleware import enforce
 from backend.app.routes.security import router as security_router
@@ -49,6 +50,9 @@ def create_app(frontend_directory=None):
         allow_headers=["*"],
     )
 
+    application.state.metrics = Metrics()
+    application.add_middleware(TelemetryMiddleware, metrics=application.state.metrics)
+    application.include_router(operations_router)
     application.include_router(security_router)
     application.include_router(orders_router)
     application.include_router(dashboard_router)

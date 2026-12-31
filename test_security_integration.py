@@ -170,6 +170,17 @@ def test_restricted_runtime_can_read_only_scoped_vectors(provisioned,monkeypatch
     monkeypatch.setenv("BASIRA_PUBLIC_DEMO_ONLY","0")
     monkeypatch.setenv("BASIRA_ENABLE_VECTOR_DB","1")
     monkeypatch.setattr(retrieval,"DEMO_STORE_ID",store.store_id)
+    # Diagnose database/permission/score issues directly instead of relying only
+    # on the intentionally silent application fallback.
+    from backend.app.intelligence.semantic import embed_query, local_candidates
+    vector, _ = embed_query("رفوف المحل فاضية")
+    direct = StoreRepository(runtime, store.store_id).nearest(vector, connection_factory=auth.runtime_connection)
+    expected = {r["id"]: r for r in local_candidates(vector)}
+    assert len(direct) == len(expected), "Restricted runtime returned incomplete scope"
+    assert {r["id"] for r in direct} == set(expected)
+    for row in direct:
+        assert row["sha256"] == expected[row["id"]]["sha256"]
+        assert abs(row["score"] - expected[row["id"]]["score"]) <= 1e-4
     docs,mode=retrieval.search("رفوف المحل فاضية")
     assert mode=="hybrid_pgvector" and docs[0]["id"]=="inventory-action"
     monkeypatch.setattr(retrieval,"DEMO_STORE_ID",users["other"].store_id)

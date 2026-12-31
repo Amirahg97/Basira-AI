@@ -21,6 +21,22 @@ def connect(dsn):
                            row_factory=dict_row)
 
 
+def configure_vector(connection):
+    """Resolve the installed extension schema, independently of the login role."""
+    row = connection.execute("""SELECT n.nspname AS namespace
+        FROM pg_catalog.pg_extension e
+        JOIN pg_catalog.pg_namespace n ON n.oid=e.extnamespace
+        WHERE e.extname='vector'""").fetchone()
+    if not row:
+        raise RuntimeError("Vector extension is not installed")
+    # The migration admin may have installed vector into its eponymous schema
+    # (e.g. basira) instead of public. Use the catalog-derived, quoted schema,
+    # transaction-local, never a user-supplied search path.
+    connection.execute("""SELECT pg_catalog.set_config('search_path',
+        'pg_catalog, ' || pg_catalog.quote_ident(%s::text), true)""", (row["namespace"],))
+    register_vector(connection)
+
+
 def migrate(dsn):
     """Run versioned migrations atomically; reject changed applied SQL."""
     with connect(dsn) as connection:
@@ -63,7 +79,7 @@ class StoreRepository:
         """Index only the versioned, original synthetic retail guidance."""
         _, _, vectors = index()
         with connect(self.dsn) as connection:
-            register_vector(connection)
+            configure_vector(connection)
             with connection.cursor() as cursor:
                 for doc, vector in zip(passages(), vectors):
                     cursor.execute("""INSERT INTO basira.knowledge_passages(
@@ -81,7 +97,7 @@ class StoreRepository:
         if vector.shape != (DIMENSION,) or not np.isfinite(vector).all() or np.linalg.norm(vector) < 1e-8:
             raise ValueError("Invalid embedding")
         with connection_factory(self.dsn) as connection:
-            register_vector(connection)
+            configure_vector(connection)
             connection.execute("SELECT set_config('basira.store_id', %s, true)", (self.store_id,))
             rows = connection.execute("""SELECT passage_id AS id, content_sha256 AS sha256,
                 1 - (embedding <=> %s) AS score

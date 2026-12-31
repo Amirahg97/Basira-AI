@@ -327,3 +327,15 @@ and upload-free. Rate limits, scope-aware audit events and pre-upload
 authorization are enforced on the backend. See
 [the private workspace security guide](docs/basira-2-security.md) for
 provisioning, evaluation and remaining deployment/security prerequisites.
+
+## Basira 2.0 — quality evaluation and operations
+
+A versioned offline benchmark tests the full evidence-grounded workflow,
+with citation integrity, relevance, numerical correctness, refusals and
+model-adapter contract tests. An evaluation panel in the Arabic demo
+shows measured results, including limitations. The baseline new-question
+Recall@3 is 75% and exact citation provenance is 22/22; these are small
+synthetic regression measurements, not live LLM performance. Backend CI
+enforces code coverage and publishes quality artifacts. Optional
+operator-only metrics track bounded latency and error counts without raw
+request data. See the [quality and operations guide](docs/basira-2-quality.md).
