@@ -137,6 +137,13 @@ function App() {
     <div className="app-shell">
       <div className="app-container">
         <Header />
+        {(demoMode || PUBLIC_DEMO_ONLY) && (
+          <nav className="workspace-nav" aria-label="أقسام بصيرة">
+            <a href="#analysis-workspace"><strong>تحليل المتجر</strong><span>الطلبات والمبيعات والتقارير</span></a>
+            <a href="#predictive-workspace"><strong>مركز القرار</strong><span>التنبؤ والمخزون والتنبيهات</span></a>
+            <a href="#intelligence-workspace"><strong>مختبر الأدلة</strong><span>البحث الذكي وتقييم الجودة</span></a>
+          </nav>
+        )}
 
         {session && !demoMode && <PrivateWorkspace key={session.user.user_id} session={session} onLogout={handleLogout} onDemo={handleStartDemo} />}
         {demoMode && !PUBLIC_DEMO_ONLY && <button className="predict-action" onClick={handleExitDemo}>{session || localMode ? "العودة إلى مساحة العمل الخاصة" : "العودة لتسجيل الدخول"}</button>}

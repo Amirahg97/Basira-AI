@@ -1,4 +1,4 @@
-# بصيرة | Basira
+# بصيرة | Basira 2.0
 
 > **متجرك، برؤية أوضح.**
 
@@ -8,16 +8,19 @@
 
 ## English overview
 
-**Basira (StorePilot AI)** is an Arabic-language business analytics assistant
-for merchants. It translates operational data into a responsive dashboard,
-natural-language insights, actionable recommendations, and exportable Arabic PDF reports.
+**Basira 2.0 (formerly StorePilot AI)** is an Arabic-language merchant
+intelligence platform that combines deterministic retail analytics, a
+bounded evidence-grounded multi-stage workflow, time-series forecasting,
+inventory risk simulation, anomaly detection and human-reviewed decision
+support in one responsive interface.
 
 - **Problem:** Merchants need meaningful insights from orders, sales and
   inventory data without building their own reporting tools.
 - **Approach:** FastAPI routes questions to specialized analysis components.
   Deterministic calculations provide the business facts; optional local
   Codex CLI enhancement can improve wording in development mode.
-- **Stack:** Python · FastAPI · Pandas · OpenPyXL · React · Vite · Docker.
+- **Stack:** Python · FastAPI · Pandas · LangGraph · scikit-learn · PostgreSQL/pgvector · React · JavaScript · Vite · Docker.
+- **Evidence:** [System architecture & release guide](docs/basira-2-release.md) · [Forecast evaluation](docs/basira-2-predictive.md) · [Quality benchmark](docs/basira-2-quality.md) · [Security limitations](docs/basira-2-security.md).
 - **Portfolio demo:** Explore a bundled example store with 24 orders,
   SAR 12,800 in sales, and five delayed orders. No account or upload is required.
 
@@ -41,6 +44,8 @@ Screenshots of the running public-demo interface using the bundled example data.
 ![Basira Arabic welcome page](docs/screenshots/demo-entry.webp)
 
 ![Basira Arabic analytics dashboard](docs/screenshots/demo-dashboard.webp)
+
+![Basira 2.0 prioritized decision center](docs/screenshots/decision-center.webp)
 
 ## ماذا يقدم بصيرة؟
 
@@ -339,3 +344,12 @@ synthetic regression measurements, not live LLM performance. Backend CI
 enforces code coverage and publishes quality artifacts. Optional
 operator-only metrics track bounded latency and error counts without raw
 request data. See the [quality and operations guide](docs/basira-2-quality.md).
+
+## Basira 2.0 — executive decision center
+
+The predictive dashboard derives recommendations from the same versioned
+synthetic forecast, simulated inventory risk and historical anomaly
+signals. Filter the prioritized plan by category or severity, inspect the
+evidence, review steps and follow source links. Review checkmarks are local
+and do not execute an action. See the
+[system architecture and decision policy](docs/basira-2-release.md).

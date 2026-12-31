@@ -12,8 +12,8 @@ def test_health_endpoint_reports_service_ready():
     assert response.status_code == 200
     assert response.json() == {
         "status": "ok",
-        "service": "StorePilot AI",
-        "version": "1.0.0",
+        "service": "Basira AI",
+        "version": "2.0.0",
     }
 
 

@@ -7,6 +7,7 @@ from sklearn.ensemble import IsolationForest
 from sklearn.linear_model import Ridge
 from threadpoolctl import threadpool_limits
 
+from backend.app.predictive.decisions import build_action_plan
 from backend.app.predictive.dataset import (
     CAL_END, DATASET_ID, DAYS, HORIZON, PRODUCTS, SEED, TRAIN_END, VALID_END,
     calendar_features, day_iso, generate_history,
@@ -176,7 +177,7 @@ def build_overview():
         # Historical anchor points (last 14 days), not fed back into Ridge.
         recent = [{"date": day_iso(day), "actual": int(history.sales[day])}
                   for day in history.days[-14:]]
-        return {
+        overview = {
             "dataset": {"id": DATASET_ID, "synthetic": True, "seed": SEED,
                         "days": DAYS, "sku_count": len(PRODUCTS),
                         "rows": DAYS * len(PRODUCTS), "start": day_iso(0), "end": day_iso(DAYS - 1)},
@@ -200,6 +201,8 @@ def build_overview():
                           "products": inventory_scenarios(future_units, residuals)},
             "anomalies": anomaly_monitor(history, model),
         }
+        overview["action_plan"] = build_action_plan(overview)
+        return overview
 
 
 @lru_cache(maxsize=1)

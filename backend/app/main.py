@@ -27,7 +27,7 @@ def create_app(frontend_directory=None):
     application = FastAPI(
         title="بصيرة | Basira",
         description="Arabic merchant intelligence and store analytics",
-        version="1.0.0",
+        version="2.0.0",
     )
 
     allowed_origins = [
@@ -66,7 +66,7 @@ def create_app(frontend_directory=None):
     def health_check():
         return {
             "status": "ok",
-            "service": "StorePilot AI",
+            "service": "Basira AI",
             "version": application.version,
         }
 
@@ -87,7 +87,7 @@ def create_app(frontend_directory=None):
         @application.get("/")
         def home():
             return {
-                "message": "🚀 Welcome to StorePilot AI",
+                "message": "🚀 Welcome to Basira AI",
                 "status": "Running",
                 "version": application.version,
             }

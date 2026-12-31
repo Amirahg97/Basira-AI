@@ -99,11 +99,13 @@ versioned graph evaluation with explicit failure cases, mock LLM contract
 tests, a CI coverage gate, and protected process-local latency/error
 telemetry. No live paid model or real customer dataset is evaluated.
 
-## Subsequent phases
+## Phase 6: integrated executive decision experience (implemented)
 
-| Phase | Deliverable | Acceptance criteria |
-|---|---|---|
-| 6 | Integrated experience | Extend the existing brand-matched dashboard with forecast intervals, stockout priority, anomaly review and actionable recommendations; document limitations and validated results. |
+The [system architecture and release guide](basira-2-release.md) describes
+the versioned decision policy, evidence-linked planning queue, priority and
+category filters, local review state, synthetic boundaries and reproducible
+desktop/mobile release checks. No new financial calculation or procurement
+side effect is introduced.
 
 The original demo contains 24 dated order records and aggregate stock/sold
 counts. It has no dated per-product sales, suppliers' lead times, costs,

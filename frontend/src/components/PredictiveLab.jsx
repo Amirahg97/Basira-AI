@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { getDemoPredictiveOverview } from "../services/api";
 import "./PredictiveLab.css";
+import DecisionCenter from "./DecisionCenter";
 
 const number = new Intl.NumberFormat("en-SA", { maximumFractionDigits: 1 });
 const money = new Intl.NumberFormat("en-SA", { maximumFractionDigits: 0 });
@@ -59,12 +60,12 @@ export default function PredictiveLab() {
   const forecast = result?.forecast;
   const alerts = result?.anomalies;
   return (
-    <section className="predict-lab" aria-labelledby="predict-heading">
+    <section id="predictive-workspace" className="predict-lab" aria-labelledby="predict-heading">
       <div className="predict-header">
         <div>
           <p className="predict-eyebrow">بصيرة 2.0 · التحليل التنبؤي</p>
-          <h2 id="predict-heading">توقّعي القادم قبل حدوثه</h2>
-          <p>توقع المبيعات والطلب، متابعة مخاطر المخزون، ورصد الإشارات غير المعتادة.</p>
+          <h2 id="predict-heading">مركز التحليل والقرار الاستباقي</h2>
+          <p>توقع المبيعات، تحديد مخاطر المخزون ومراجعة التنبيهات، ثم إعداد خطة قرار مرتبطة بالأدلة.</p>
         </div>
         {!result && <button className="predict-action" onClick={load} disabled={loading}>{loading ? "جارٍ تشغيل النماذج…" : "عرض التوقعات"}</button>}
       </div>
@@ -95,7 +96,8 @@ export default function PredictiveLab() {
               <p>احتمال عدم كفاية المخزون خلال مهلة التوريد</p>
             </article>
           </div>
-          <div className="predict-panel">
+          <DecisionCenter plan={result.action_plan} />
+          <div className="predict-panel" id="predict-forecast">
             <div className="predict-panel-heading"><h3>توقع المبيعات اليومية</h3><span dir="ltr">{models[forecast.model] || forecast.model}</span></div>
             <ForecastChart data={forecast} />
             <div className="predict-eval">
@@ -120,7 +122,7 @@ export default function PredictiveLab() {
               </table></div>
             </details>
           </div>
-          <div className="predict-panel">
+          <div className="predict-panel" id="predict-stock">
             <div className="predict-panel-heading"><h3>أولويات إعادة طلب المخزون</h3><span>{number.format(result.inventory.scenarios)} سيناريو محاكاة</span></div>
             <p className="predict-panel-caption">تقدير احتمال أن يتجاوز الطلب المخزون المتاح قبل وصول توريد جديد، دون احتساب توريدات قائمة أو تكاليف.</p>
             <div className="predict-table-scroll"><table className="predict-inventory">
@@ -135,7 +137,7 @@ export default function PredictiveLab() {
               ))}</tbody>
             </table></div>
           </div>
-          <div className="predict-panel">
+          <div className="predict-panel" id="predict-anomalies">
             <div className="predict-panel-heading"><h3>تنبيهات الأنماط غير الطبيعية</h3><span dir="ltr">Isolation Forest</span></div>
             <p className="predict-panel-caption">اختبار على إشارات اصطناعية معلّمة؛ التنبيه للمراجعة البشرية وليس دليل احتيال.</p>
             <div className="predict-anomaly-metrics">

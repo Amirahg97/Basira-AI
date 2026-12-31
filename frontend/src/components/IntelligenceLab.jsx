@@ -58,7 +58,7 @@ export default function IntelligenceLab() {
   }
 
   return (
-    <section className="intel-lab" aria-labelledby="intel-heading">
+    <section id="intelligence-workspace" className="intel-lab" aria-labelledby="intel-heading">
       <header className="intel-header">
         <div>
           <p className="intel-kicker">بصيرة 2.0 · بيانات اصطناعية</p>

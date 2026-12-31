@@ -64,7 +64,7 @@ function StoreCopilot({
   };
 
   return (
-    <section className="store-copilot" dir="rtl">
+    <section id="analysis-workspace" className="store-copilot" dir="rtl">
       <div className="store-copilot__introduction">
         <h2>{"مرحبًا بك في " + BRAND_NAME}</h2>
         <p>
