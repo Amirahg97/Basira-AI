@@ -60,11 +60,20 @@ provider privacy, public-demo isolation, and validated fallback. This is a
 small regression suite, not a representative hallucination benchmark.
 The returned processing time is per request (not an operational SLA).
 
+## Phase 2: predictive analytics (implemented)
+
+The new [predictive analytics module](basira-2-predictive.md) trains a
+calendar-feature Ridge demand forecast and compares it against a seasonal
+naive baseline with chronological validation, separate interval calibration
+and a held-out test. SKU demand is used for bootstrapped stockout scenarios;
+an Isolation Forest identifies unusual sales and return patterns. An Arabic
+dashboard shows model evaluation, demand, risks and alerts. All training and
+evaluation use a separate seeded synthetic history, never real uploaded data.
+
 ## Subsequent phases
 
 | Phase | Deliverable | Acceptance criteria |
 |---|---|---|
-| 2 | Predictive analytics | Generate independent reproducible daily and SKU-level synthetic history; temporal split and seasonal-naive baseline; report MAE and WAPE on held-out data, uncertainty and data sufficiency; stockout risk using demand, stock and lead time; anomaly alerts with labeled synthetic events and precision/recall. |
 | 3 | Persistence and semantic search | PostgreSQL migrations, pgvector embeddings, document ingestion with provenance, retrieval evaluation against lexical baseline; isolated stores and records; no real data in public demo. |
 | 4 | Security and production orchestration | Server-side authentication, role/tenant authorization, scoped retrieval, tests for cross-tenant access, rate limiting, secrets management and audited supervisor decisions; richer LLM synthesis only after grounding validation. |
 | 5 | Quality and operations | Versioned evaluation datasets, citation correctness, groundedness and abstention metrics, coverage, end-to-end tests, redacted structured logs, latency/error counters, deployment and rollback checks. |

@@ -9,6 +9,7 @@ import AIResponse from "./components/AIResponse";
 import ErrorBoundary from "./components/ErrorBoundary";
 import ReportDownload from "./components/ReportDownload";
 import IntelligenceLab from "./components/IntelligenceLab";
+import PredictiveLab from "./components/PredictiveLab";
 
 import { askDemoStore, askStorePilotWithFile } from "./services/api";
 import { downloadReportPdf } from "./utils/reportPdf";
@@ -135,7 +136,10 @@ function App() {
           )}
         </ErrorBoundary>
 
-        {(demoMode || PUBLIC_DEMO_ONLY) && <IntelligenceLab />}
+        {(demoMode || PUBLIC_DEMO_ONLY) && (<>
+          <PredictiveLab />
+          <IntelligenceLab />
+        </>)}
       </div>
     </div>
   );

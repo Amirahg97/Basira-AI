@@ -20,3 +20,6 @@ uvicorn==0.39.0
 xlrd==2.0.2
 langgraph==1.0.8
 langsmith==0.18.4
+scikit-learn==1.8.0
+numpy==2.3.5
+threadpoolctl==3.6.0

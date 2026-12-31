@@ -283,3 +283,21 @@ curl -X POST http://127.0.0.1:8000/demo/intelligence/ask \
 
 See [architecture, configuration, evaluation and roadmap](docs/basira-2-roadmap.md)
 for the current scope and upcoming phases.
+
+## Basira 2.0 — Predictive analytics
+
+The demo now includes a separate on-demand **predictive dashboard** (عرض التوقعات),
+with reproducible synthetic daily/SKU history, a 14-day sales forecast with an
+uncertainty range, stockout-risk scenarios, and Isolation Forest alerts.
+
+| Evaluation on independent synthetic test days | Result |
+|---|---:|
+| Sales WAPE (Ridge) | 10.70% |
+| Seasonal-naive WAPE | 19.76% |
+| Anomaly precision / recall | 85.71% / 100% |
+
+These are synthetic benchmark results, not claims of production performance.
+The original deterministic reports are unaffected. Reproduce the evaluation
+using `python scripts/evaluate_predictive.py`. Consult the
+[predictive analytics architecture and evaluation](docs/basira-2-predictive.md)
+for data, model assumptions, split dates and limitations.

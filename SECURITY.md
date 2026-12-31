@@ -45,3 +45,12 @@ Its keyword-based injection filter is defense in depth, not a complete
 security boundary. Real authentication, tenant isolation, rate limiting,
 and security testing are still required for production. See
 [the roadmap](docs/basira-2-roadmap.md) for configuration and limitations.
+
+### Predictive demo boundary
+
+`GET /demo/predictive/overview` uses only a reproducible, independent
+synthetic history and preset inventory scenarios. It accepts no private
+data, file, model URL, or credentials. Training is lazy and the response
+is cached in-process. Risk estimates and anomaly alerts are advisory and
+do not execute purchases or infer fraud. Real-world deployment requires
+separate data quality, authorization, evaluation and resource controls.

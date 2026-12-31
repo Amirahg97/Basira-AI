@@ -94,3 +94,10 @@ export async function askDemoIntelligence(question) {
   if (!response.ok) throw new Error("تعذر تحليل السؤال. حاولي مجددًا.");
   return data;
 }
+
+export async function getDemoPredictiveOverview() {
+  const response = await fetch(`${API_BASE_URL}/demo/predictive/overview`);
+  const data = await readResponseBody(response);
+  if (!response.ok) throw new Error("تعذر تحميل التحليل التنبؤي.");
+  return data;
+}

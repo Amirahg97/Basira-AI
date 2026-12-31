@@ -14,6 +14,7 @@ from backend.app.routes.insights import router as insights_router
 from backend.app.routes.chat import router as chat_router
 from backend.app.routes.upload import router as upload_router
 from backend.app.routes.intelligence import router as intelligence_router
+from backend.app.routes.predictive import router as predictive_router
 
 
 PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
@@ -63,6 +64,7 @@ def create_app(frontend_directory=None):
     application.include_router(chat_router)
     application.include_router(upload_router)
     application.include_router(intelligence_router)
+    application.include_router(predictive_router)
 
     @application.get("/healthz")
     def health_check():
