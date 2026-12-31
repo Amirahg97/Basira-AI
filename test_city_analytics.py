@@ -68,6 +68,12 @@ def city_response(question):
 
 
 class CityAnalyticsTests(unittest.TestCase):
+    def setUp(self):
+        # Explicit compatibility mode for isolated legacy workbook regression tests.
+        env = patch.dict("os.environ", {"BASIRA_LOCAL_WORKBOOKS": "1", "BASIRA_AUTH_DATABASE_URL": ""})
+        env.start()
+        self.addCleanup(env.stop)
+
     CITY_RANKING_VARIATIONS = [
         "أكثر مدينة من ناحية المبيعات",
         "أعلى مدينة مبيعات",
@@ -157,7 +163,7 @@ class CityAnalyticsTests(unittest.TestCase):
         )
 
     def test_upload_city_question_skips_codex(self):
-        client = TestClient(app)
+        client = TestClient(app, client=("127.0.0.1", 50000))
 
         with patch(
             "backend.app.routes.upload.LLMService"
@@ -192,7 +198,7 @@ class CityAnalyticsTests(unittest.TestCase):
         llm_service.assert_not_called()
 
     def test_reported_wording_routes_end_to_end_to_city_response(self):
-        response = TestClient(app).post(
+        response = TestClient(app, client=("127.0.0.1", 50000)).post(
             "/upload/ask",
             data={
                 "question": "ما هي أكثر مدينة من ناحية المبيعات؟"

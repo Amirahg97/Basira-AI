@@ -31,7 +31,7 @@ def test_migrations_and_extension_exist(repositories):
     with connect(DSN) as connection:
         assert connection.execute("SELECT extversion FROM pg_extension WHERE extname='vector'").fetchone()
         versions = connection.execute("SELECT version FROM basira.schema_migrations ORDER BY version").fetchall()
-        assert [v["version"] for v in versions] == ["001_initial.sql", "002_snapshots.sql"]
+        assert [v["version"] for v in versions] == ["001_initial.sql", "002_snapshots.sql", "003_security.sql"]
 
 
 def test_actual_pgvector_order_scores_and_scoping(repositories):

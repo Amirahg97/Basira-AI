@@ -24,7 +24,7 @@ natural-language insights, actionable recommendations, and exportable Arabic PDF
 This public portfolio snapshot contains only the project’s reviewed current files and bundled synthetic demo data.
 The original development repository and its history are intentionally not included.
 
-This is a portfolio prototype, not production-ready authentication or
+This is a portfolio prototype, not a production-certified commerce platform or
 an autonomous LLM-based decision system. The public Docker demo disables
 workbook uploads and local LLM enhancement; see [security and privacy](SECURITY.md).
 
@@ -88,7 +88,7 @@ demo/basira-demo.xlsx
 
 ثم:
 
-1. افتحي الموقع المحلي واستخدمي قيماً تجريبية غير فارغة في واجهة الدخول؛ لا تدخلي بيانات دخول حقيقية.
+1. هيّئي حسابًا اصطناعيًا خاصًا وفق [دليل الأمان](docs/basira-2-security.md)، ثم سجّلي الدخول. ويمكن للمطور استخدام الوضع المحلي المعزول الصريح في الدليل لاختبار الملفات التجريبية فقط.
 2. ارفعي `demo/basira-demo.xlsx`.
 3. جرّبي أحد الأسئلة:
 
@@ -243,9 +243,9 @@ npm run build
 
 ## حدود النسخة الحالية
 
-- تسجيل الدخول واجهة تجريبية، وليس نظام مصادقة حقيقيًا.
+- تسجيل الدخول الخاص يستخدم مصادقة من الخادم وجلسات قابلة للإلغاء، مع صلاحيات وRLS؛ لا يزال تشغيل بيانات حقيقية يحتاج مراجعة أمنية مستقلة.
 - وضع العرض العام مخصص للبيانات التجريبية؛ يمنع رفع الملفات ويعطّل تحسين الردود عبر Codex.
-- استقبال بيانات تجار حقيقية يحتاج مصادقة وصلاحيات وصول حقيقية وحدودًا للطلبات ومراجعة للخصوصية والأمان قبل التشغيل العام.
+- تبقى بيانات التجار الحقيقية خارج العرض العام؛ يلزم تجهيز وتشغيل البنية الأمنية ومراجعة الخصوصية والتقييم الأمني قبل استخدامها.
 - التحليل لا يحتاج قاعدة بيانات، ولا تُحفظ الملفات المرفوعة كسجل دائم.
 - Codex CLI اختياري لتحسين الصياغة في البيئة المحلية فقط؛ عدم توفره لا يمنع عمل النظام.
 
@@ -317,3 +317,13 @@ The default LSA embeddings are not a pretrained neural embedding model.
 
 See the [semantic retrieval and persistence guide](docs/basira-2-semantic.md)
 for optional setup, reproduction, results and known limitations.
+
+## Basira 2.0 — private authentication and tenant security
+
+The private synthetic workspace supports server-side Argon2id authentication,
+revocable opaque sessions, three roles, restricted PostgreSQL runtime
+credentials and forced row-level security. The public demo remains accountless
+and upload-free. Rate limits, scope-aware audit events and pre-upload
+authorization are enforced on the backend. See
+[the private workspace security guide](docs/basira-2-security.md) for
+provisioning, evaluation and remaining deployment/security prerequisites.

@@ -82,11 +82,20 @@ Local actual PostgreSQL and pgvector integration tests passed; the dedicated
 CI job tests the PostgreSQL 16 service. This phase does not introduce
 production authentication or deploy paid infrastructure.
 
+## Phase 4: private authentication and tenant security (implemented for synthetic workspace)
+
+The [security module](basira-2-security.md) adds password hashing,
+revocable private sessions, server-derived owner/analyst/viewer roles,
+restricted database runtime credentials, forced RLS, scoped private reports,
+audit events and bounded rate limiting. Prompt-injection checks remain
+heuristic and private workbook analysis is deterministic without external LLM
+enhancement. The public demo is unchanged. Independent security review,
+MFA, distributed rate limits and production recovery/operations are not yet implemented.
+
 ## Subsequent phases
 
 | Phase | Deliverable | Acceptance criteria |
 |---|---|---|
-| 4 | Security and production orchestration | Server-side authentication, role/tenant authorization, scoped retrieval, tests for cross-tenant access, rate limiting, secrets management and audited supervisor decisions; richer LLM synthesis only after grounding validation. |
 | 5 | Quality and operations | Versioned evaluation datasets, citation correctness, groundedness and abstention metrics, coverage, end-to-end tests, redacted structured logs, latency/error counters, deployment and rollback checks. |
 | 6 | Integrated experience | Extend the existing brand-matched dashboard with forecast intervals, stockout priority, anomaly review and actionable recommendations; document limitations and validated results. |
 

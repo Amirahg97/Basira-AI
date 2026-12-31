@@ -29,9 +29,9 @@
   to the approved local corpus. Database contents cannot override the
   versioned passages or create arbitrary citations.
 - Scope-specific repository APIs. This is application-level store scoping,
-  **not authenticated tenant isolation, PostgreSQL row-level security, or
-  a production-ready authorization system**. No public persistence endpoints
-  are exposed. Real data must wait for the security phase.
+  Phase 3 alone did not provide authenticated tenant isolation. Phase 4 now
+  applies restricted runtime roles and forced RLS; see the [security guide](basira-2-security.md).
+  No public persistence endpoints are exposed; real data still requires a private production review.
 
 ## Architecture
 
@@ -89,8 +89,8 @@ this small dataset experiment.
    setting and remains disabled by default.
 
 Migrations expect a database role with extension/schema creation privileges.
-In production use a restricted runtime role after migrating, authenticated
-users and row-level policies. These are Phase 4 tasks. The Compose
+Phase 4 now supplies a separate restricted runtime role, authenticated
+users and forced row-level policies; see the [security guide](basira-2-security.md). The Compose
 configuration is an optional development service only; no database is
 created on Render and no paid service is required for the public demo.
 

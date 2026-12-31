@@ -1,4 +1,5 @@
 from fastapi import APIRouter, File, Form, UploadFile
+from backend.app.config import local_workbooks_only
 
 from backend.app.agents.inventory_agent import InventoryAgent
 from backend.app.agents.city_analytics_agent import (
@@ -33,7 +34,7 @@ router = APIRouter()
 
 @router.post("/upload/ask")
 async def upload_and_ask(
-    question: str = Form(...),
+    question: str = Form(..., min_length=1, max_length=1200),
     file: UploadFile = File(...),
 ):
     store_data = await ExcelService.read_store_file(file)
@@ -41,7 +42,7 @@ async def upload_and_ask(
     orders = ExcelService.to_agent_orders(store_data["orders"])
     products = store_data["products"]
 
-    return _analyze_store(question, orders, products)
+    return _analyze_store(question, orders, products, allow_llm=local_workbooks_only())
 
 
 @router.post("/demo/ask")
@@ -52,10 +53,11 @@ def ask_demo_store(question: str = Form(..., min_length=1, max_length=1200)):
         question,
         store_data["orders"],
         store_data["products"],
+        allow_llm=False,
     )
 
 
-def _analyze_store(question, orders, products):
+def _analyze_store(question, orders, products, allow_llm=True):
     business_insights = BusinessInsightsEngine().analyze(orders)
 
     selected_agent = QueryRouter().select_agent(question)
@@ -198,6 +200,9 @@ def _analyze_store(question, orders, products):
         )
 
     fallback_response = formatter.format(result)
+
+    if not allow_llm:
+        return fallback_response
 
     try:
         return LLMService().enhance_response(

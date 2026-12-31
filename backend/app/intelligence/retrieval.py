@@ -2,7 +2,7 @@
 import math
 import os
 
-from backend.app.config import public_demo_only
+from backend.app.config import public_demo_only, auth_database_url
 from backend.app.intelligence.semantic import embed_query, hybrid_retrieve, local_candidates
 from backend.app.storage.postgres import DEMO_STORE_ID, StoreRepository, configured_dsn
 
@@ -12,11 +12,16 @@ def search(question):
     local = local_candidates(vector)
     mode = "hybrid_local"
     candidates = local
-    dsn = configured_dsn()
+    dsn = auth_database_url() or configured_dsn()
     if (not public_demo_only() and os.getenv("BASIRA_ENABLE_VECTOR_DB") == "1"
             and dsn and strength > 0):
         try:
-            remote = StoreRepository(dsn, DEMO_STORE_ID).nearest(vector)
+            repository = StoreRepository(dsn, DEMO_STORE_ID)
+            if auth_database_url():
+                from backend.app.security.auth import runtime_connection
+                remote = repository.nearest(vector, connection_factory=runtime_connection)
+            else:
+                remote = repository.nearest(vector)
             expected = {row["id"]: row for row in local}
             # Only approved versioned passages and valid vector distances. An
             # incomplete, stale or poisoned index cannot provide evidence.

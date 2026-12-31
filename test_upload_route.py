@@ -140,12 +140,18 @@ def build_nonstandard_sales_export():
 
 
 class UploadRouteTests(unittest.TestCase):
+    def setUp(self):
+        # Explicit compatibility mode for isolated legacy workbook regression tests.
+        env = patch.dict("os.environ", {"BASIRA_LOCAL_WORKBOOKS": "1", "BASIRA_AUTH_DATABASE_URL": ""})
+        env.start()
+        self.addCleanup(env.stop)
+
     def _dashboard_response(self, workbook):
         with patch(
             "backend.app.routes.upload.LLMService",
             side_effect=LLMUnavailableError("unavailable"),
         ):
-            return TestClient(app).post(
+            return TestClient(app, client=("127.0.0.1", 50000)).post(
                 "/upload/ask",
                 data={"question": "حلل المتجر"},
                 files={
@@ -293,7 +299,7 @@ class UploadRouteTests(unittest.TestCase):
         )
 
     def test_upload_insights_endpoint_exposes_metrics(self):
-        client = TestClient(app)
+        client = TestClient(app, client=("127.0.0.1", 50000))
         response = client.post(
             "/upload/insights",
             files={
@@ -318,7 +324,7 @@ class UploadRouteTests(unittest.TestCase):
         self.assertNotIn("records", payload)
 
     def test_nonstandard_layout_reaches_existing_sales_agent(self):
-        client = TestClient(app)
+        client = TestClient(app, client=("127.0.0.1", 50000))
 
         with patch(
             "backend.app.routes.upload.LLMService",
@@ -353,7 +359,7 @@ class UploadRouteTests(unittest.TestCase):
         )
 
     def test_management_question_returns_deterministic_decision(self):
-        client = TestClient(app)
+        client = TestClient(app, client=("127.0.0.1", 50000))
 
         with patch(
             "backend.app.routes.upload.LLMService"
@@ -401,7 +407,7 @@ class UploadRouteTests(unittest.TestCase):
         llm_service.assert_not_called()
 
     def test_unrelated_question_skips_agents_and_codex(self):
-        client = TestClient(app)
+        client = TestClient(app, client=("127.0.0.1", 50000))
 
         with patch(
             "backend.app.routes.upload.LLMService"
@@ -441,7 +447,7 @@ class UploadRouteTests(unittest.TestCase):
         inventory_agent.assert_not_called()
 
     def test_delayed_question_uses_computed_deterministic_result(self):
-        client = TestClient(app)
+        client = TestClient(app, client=("127.0.0.1", 50000))
         enhanced_response = {
             "type": "message",
             "data": {
@@ -483,7 +489,7 @@ class UploadRouteTests(unittest.TestCase):
         service.enhance_response.assert_not_called()
 
     def test_rule_based_fallback_preserves_contract(self):
-        client = TestClient(app)
+        client = TestClient(app, client=("127.0.0.1", 50000))
 
         with patch(
             "backend.app.routes.upload.LLMService",
@@ -513,7 +519,7 @@ class UploadRouteTests(unittest.TestCase):
         self.assertIn("recommendations", payload["data"])
 
     def test_products_sheet_is_optional(self):
-        client = TestClient(app)
+        client = TestClient(app, client=("127.0.0.1", 50000))
 
         with patch(
             "backend.app.routes.upload.LLMService",
@@ -541,7 +547,7 @@ class UploadRouteTests(unittest.TestCase):
         workbook = build_dashboard_workbook()
 
         with patch("backend.app.routes.upload.LLMService") as llm_service:
-            response = TestClient(app).post(
+            response = TestClient(app, client=("127.0.0.1", 50000)).post(
                 "/upload/ask",
                 data={"question": "كم عدد الطلبات الملغية؟"},
                 files={
@@ -576,7 +582,7 @@ class UploadRouteTests(unittest.TestCase):
                 ]
             ).to_excel(writer, sheet_name="Orders", index=False)
 
-        response = TestClient(app).post(
+        response = TestClient(app, client=("127.0.0.1", 50000)).post(
             "/upload/ask",
             data={"question": "كم مبيعات القصيم؟"},
             files={
@@ -598,7 +604,7 @@ class UploadRouteTests(unittest.TestCase):
         workbook = build_workbook()
 
         with patch.object(ExcelService, "MAX_UPLOAD_BYTES", len(workbook) - 1):
-            response = TestClient(app).post(
+            response = TestClient(app, client=("127.0.0.1", 50000)).post(
                 "/upload/ask",
                 data={"question": "حلل المتجر"},
                 files={

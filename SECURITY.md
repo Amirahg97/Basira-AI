@@ -16,17 +16,22 @@ Do not add real merchant information, credentials or private development history
 
 ## Local analysis
 
-The local login screen is a prototype, not authentication. Never enter
-real credentials. Uploads have size, archive, sheet, row and column limits,
-but local mode is not designed for untrusted public traffic.
+Private accounts now require actual server authentication, a restricted
+database runtime role and scoped authorization. Do not enter real merchant
+credentials or data into the portfolio demo. Uploads have size, archive,
+sheet, row and column limits, and permission is verified before parsing.
+Authenticated workbook analysis does not send the data to Codex.
+The explicit loopback-only legacy workbook mode is for synthetic development
+only.
 The optional locally configured Codex CLI can receive a validated question
 and structured analysis results; keep sensitive business information out
 of those inputs unless the provider, access and retention policy have been
 approved for that data.
 
-For real merchant data, add proper authentication and authorization,
-resource limits and rate limiting, monitoring with redacted logs,
-and a documented data handling/retention policy before deployment.
+Before using real merchant data, deploy and independently review the
+authentication and authorization controls; add HTTPS, MFA, distributed
+limits, resource controls, monitoring with redacted logs, and a documented
+data handling/retention policy.
 
 ## Reporting
 
@@ -64,6 +69,19 @@ The private database receives a query vector, which may contain information
 about its input; use only a trusted database. No raw user question or
 uploaded workbook is persisted by the web API. The migration/seed CLI
 writes explicitly curated synthetic records only. Repository queries are
-parameterized and store-scoped; they are not authorization or row-level
-security. Production user accounts, RLS, restricted roles and access
-controls are outstanding. See [semantic setup](docs/basira-2-semantic.md).
+parameterized and store-scoped. Phase 4 adds authenticated tenant scope,
+restricted database role and forced row-level security. Production identity
+recovery, MFA and independent review are outstanding. See
+[private security setup](docs/basira-2-security.md).
+
+### Private account security (Phase 4)
+
+The public demo blocks account/private routes and uploads. The private
+workspace uses Argon2id password hashes, opaque expiring/revocable session
+tokens stored as digests, server-assigned owner/analyst/viewer roles,
+transaction-scoped forced RLS, and a separate non-owner runtime role.
+Audit events omit raw credentials and business data. In-process rate limits
+cover authentication and expensive routes; they are not distributed.
+No uploaded workbook or actual conversation is persisted by default.
+Read the full [security design and limitations](docs/basira-2-security.md)
+before enabling a private deployment.

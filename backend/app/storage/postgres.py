@@ -76,12 +76,13 @@ class StoreRepository:
                         (self.store_id, doc["id"], MODEL_ID, doc["title"], doc["text"],
                          doc["source_uri"], doc["sha256"], vector))
 
-    def nearest(self, vector):
+    def nearest(self, vector, connection_factory=connect):
         vector = np.asarray(vector, dtype=np.float32)
         if vector.shape != (DIMENSION,) or not np.isfinite(vector).all() or np.linalg.norm(vector) < 1e-8:
             raise ValueError("Invalid embedding")
-        with connect(self.dsn) as connection:
+        with connection_factory(self.dsn) as connection:
             register_vector(connection)
+            connection.execute("SELECT set_config('basira.store_id', %s, true)", (self.store_id,))
             rows = connection.execute("""SELECT passage_id AS id, content_sha256 AS sha256,
                 1 - (embedding <=> %s) AS score
                 FROM basira.knowledge_passages WHERE store_id=%s AND model_id=%s

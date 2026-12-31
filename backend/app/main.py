@@ -3,10 +3,11 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend.app.config import public_demo_only
+from backend.app.security.limits import FixedWindowLimiter
+from backend.app.security.middleware import enforce
+from backend.app.routes.security import router as security_router
 
 from backend.app.routes.orders import router as orders_router
 from backend.app.routes.dashboard import router as dashboard_router
@@ -34,6 +35,9 @@ def create_app(frontend_directory=None):
         if origin.strip()
     ]
 
+    application.state.rate_limiter = FixedWindowLimiter()
+    application.middleware("http")(enforce)
+
     application.add_middleware(
         CORSMiddleware,
         allow_origins=allowed_origins,
@@ -45,19 +49,7 @@ def create_app(frontend_directory=None):
         allow_headers=["*"],
     )
 
-    @application.middleware("http")
-    async def restrict_public_demo(request, call_next):
-        # Block access before FastAPI parses an uploaded workbook.
-        path = request.scope["path"].rstrip("/")
-        if public_demo_only() and (path == "/upload" or path.startswith("/upload/")):
-            return JSONResponse(
-                status_code=403,
-                content={
-                    "detail": "رفع الملفات غير متاح في النسخة التجريبية العامة."
-                },
-            )
-        return await call_next(request)
-
+    application.include_router(security_router)
     application.include_router(orders_router)
     application.include_router(dashboard_router)
     application.include_router(insights_router)

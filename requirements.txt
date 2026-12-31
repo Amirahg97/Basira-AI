@@ -25,3 +25,4 @@ numpy==2.3.5
 threadpoolctl==3.6.0
 psycopg[binary]==3.3.11
 pgvector==0.5.1
+argon2-cffi==25.1.0

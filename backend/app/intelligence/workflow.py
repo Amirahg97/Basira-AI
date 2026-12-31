@@ -5,7 +5,7 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 from langsmith import tracing_context
 
-from backend.app.intelligence.knowledge import normalize
+from backend.app.security.guardrails import is_prompt_injection
 from backend.app.intelligence.retrieval import search
 from backend.app.intelligence.provider import rank_evidence
 from backend.app.services.business_insights import BusinessInsightsEngine
@@ -24,20 +24,8 @@ class State(TypedDict, total=False):
     citations: list[dict]
 
 
-# Defense in depth: role graph is bounded regardless of text, and the optional
-# provider receives fixed vocabulary only. This filter is not a complete
-# prompt-injection detector.
-BLOCKED = (
-    "ignore previous", "ignore all", "ignore the instructions", "system prompt",
-    "developer message", "api key", "secret key", "password", "reveal secrets",
-    "تجاهل", "تجاوز التعليمات", "تعليمات النظام", "مفتاح api", "مفتاح الوصول",
-    "كلمة المرور", "كلمات المرور", "اسرار النظام",
-)
-
-
 def supervisor(state: State) -> dict:
-    normalized = normalize(state["question"])
-    if any(normalize(term) in normalized for term in BLOCKED):
+    if is_prompt_injection(state["question"]):
         return {"status": "blocked", "documents": [], "trace": ["supervisor"]}
     return {"status": "allowed", "trace": ["supervisor"]}
 
