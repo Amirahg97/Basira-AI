@@ -32,3 +32,16 @@ and a documented data handling/retention policy before deployment.
 
 Report security concerns to the repository owner privately. Do not include
 credentials, customer data or exploit details in a public issue.
+
+### Basira 2.0 evidence lab
+
+The new `/demo/intelligence/ask` uses the synthetic store only and accepts
+a bounded question, never uploaded files. It uses a versioned internal
+knowledge base and deterministic facts. The separate opt-in OpenAI evidence
+ranking adapter is always disabled in public-demo mode. Only curated passages
+and an allowlisted matched vocabulary are sent if enabled locally; no raw
+question, store records or figures. The graph has no external action tools.
+Its keyword-based injection filter is defense in depth, not a complete
+security boundary. Real authentication, tenant isolation, rate limiting,
+and security testing are still required for production. See
+[the roadmap](docs/basira-2-roadmap.md) for configuration and limitations.

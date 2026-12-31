@@ -252,3 +252,34 @@ npm run build
 ---
 
 **بصيرة — متجرك، برؤية أوضح.**
+
+## Basira 2.0 — Evidence-grounded Intelligence Lab
+
+An incremental, demo-only intelligence layer that preserves the existing application,
+financial calculations, and visual identity. Open the synthetic demo and scroll to
+**مختبر الذكاء المدعوم بالأدلة** to try the new workflow.
+
+- **LangGraph:** a bounded supervisor, retrieval, analytics, evidence-ranking,
+  composition and verification workflow.
+- **Retrieval-augmented answers:** an original, versioned Arabic retail knowledge
+  base, multilingual lexical matching, passage IDs and source citations. This is
+  lexical RAG; embeddings and pgvector are planned, not implemented.
+- **Verified facts:** the existing financial engine supplies all metrics. The
+  composer renders only curated passages and computed aggregates; the optional
+  model cannot invent a number or execute a business action.
+- **Optional real LLM adapter:** the OpenAI Responses API can rank evidence when
+  explicitly configured in a local installation; the public demo always uses the
+  local workflow without an API key. This phase does not provide free-form LLM chat.
+- **Evaluation:** golden retrieval cases, abstention, financial-integrity,
+  injection-boundary, provider-mock and UI tests.
+
+Try the endpoint locally:
+
+```bash
+curl -X POST http://127.0.0.1:8000/demo/intelligence/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"كيف أحسن المبيعات؟"}'
+```
+
+See [architecture, configuration, evaluation and roadmap](docs/basira-2-roadmap.md)
+for the current scope and upcoming phases.

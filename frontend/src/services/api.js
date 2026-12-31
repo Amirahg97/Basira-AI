@@ -83,3 +83,14 @@ export async function askDemoStore(question) {
     "تعذر تشغيل المتجر التجريبي.",
   );
 }
+
+export async function askDemoIntelligence(question) {
+  const response = await fetch(`${API_BASE_URL}/demo/intelligence/ask`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ question: question.trim() }),
+  });
+  const data = await readResponseBody(response);
+  if (!response.ok) throw new Error("تعذر تحليل السؤال. حاولي مجددًا.");
+  return data;
+}

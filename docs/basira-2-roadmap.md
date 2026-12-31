@@ -1,0 +1,76 @@
+# Basira 2.0 — architecture and delivery roadmap
+
+## Phase 1: evidence-grounded intelligence (implemented)
+
+The existing dashboard, uploaded-file workflow, PDF reports and deterministic
+analytics continue to work. This phase adds a separately scoped endpoint
+`POST /demo/intelligence/ask`, using only the bundled synthetic store.
+
+```mermaid
+flowchart TD
+    UI[Arabic demo lab] --> API[FastAPI validation]
+    API --> S[Supervisor: bounded scope]
+    S -->|Allowed| R[Lexical retrieval: curated passages]
+    S -->|Blocked| C[Deterministic composer]
+    R -->|No evidence| C
+    R -->|Evidence found| A[Analytics: existing financial engine]
+    A --> L[Evidence ranking]
+    L -->|Default and public demo| C
+    L -->|Explicit local opt-in| O[OpenAI Responses API]
+    O -->|Validated IDs or local fallback| C
+    C --> V[Evidence verification]
+    V --> UI
+```
+
+Each graph role has a restricted responsibility, not autonomous access to
+tools. The supervisor uses an explicit routing policy. Only the approved
+knowledge snippets, IDs and matched vocabulary reach the optional model.
+The model can reorder the cited passages; it cannot change their contents,
+compute financial figures, request tools, or produce arbitrary answer text.
+No raw user question, order row, customer record or financial aggregate is
+sent to that adapter. Graph tracing is disabled for this workflow.
+
+The knowledge base uses normalization and token overlap, not embeddings:
+it is intentionally small, local, and auditable. Unsupported questions with
+no matches abstain. Keyword overlap and injection patterns are imperfect;
+this is not a comprehensive prompt-injection or production security system.
+
+### Local configuration (optional)
+
+The default works offline with no credentials. To opt in to real model
+ranking in a private local environment, configure all three variables:
+
+- `BASIRA_ENABLE_LLM=1`
+- `BASIRA_LLM_MODEL`: a Responses API model supporting structured outputs
+- `OPENAI_API_KEY`: your own key set securely in your environment, never Git
+
+`BASIRA_PUBLIC_DEMO_ONLY=1` overrides this opt-in and prevents the model call.
+The endpoint sends `store: false` and validates structured evidence IDs.
+An error, invalid ID set, refusal or timeout falls back to local ranking.
+A model call could incur API costs; no service is provisioned automatically.
+The adapter has mock-transport tests; no real API key or live paid call was
+used during development.
+
+### Evaluation
+
+Run `python -m pytest -q` and `cd frontend && npm test`.
+Eight curated Arabic/English retrieval cases test expected citation hits;
+additional tests verify abstention, invoice-independent aggregate integrity,
+provider privacy, public-demo isolation, and validated fallback. This is a
+small regression suite, not a representative hallucination benchmark.
+The returned processing time is per request (not an operational SLA).
+
+## Subsequent phases
+
+| Phase | Deliverable | Acceptance criteria |
+|---|---|---|
+| 2 | Predictive analytics | Generate independent reproducible daily and SKU-level synthetic history; temporal split and seasonal-naive baseline; report MAE and WAPE on held-out data, uncertainty and data sufficiency; stockout risk using demand, stock and lead time; anomaly alerts with labeled synthetic events and precision/recall. |
+| 3 | Persistence and semantic search | PostgreSQL migrations, pgvector embeddings, document ingestion with provenance, retrieval evaluation against lexical baseline; isolated stores and records; no real data in public demo. |
+| 4 | Security and production orchestration | Server-side authentication, role/tenant authorization, scoped retrieval, tests for cross-tenant access, rate limiting, secrets management and audited supervisor decisions; richer LLM synthesis only after grounding validation. |
+| 5 | Quality and operations | Versioned evaluation datasets, citation correctness, groundedness and abstention metrics, coverage, end-to-end tests, redacted structured logs, latency/error counters, deployment and rollback checks. |
+| 6 | Integrated experience | Extend the existing brand-matched dashboard with forecast intervals, stockout priority, anomaly review and actionable recommendations; document limitations and validated results. |
+
+The original demo contains 24 dated order records and aggregate stock/sold
+counts. It has no dated per-product sales, suppliers' lead times, costs,
+or verified labels for anomalies. Phase 1 does not infer future demand,
+net profit, stockout dates or fraud from that limited dataset.
